@@ -6,7 +6,7 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Spec = { label: string; value: string };
+type Spec = { label?: string; value: string };
 
 export type Plan = {
   title: string;
@@ -115,8 +115,19 @@ const TiltGlowCard = ({ item, index, kit, reduce }: { item: Plan; index: number;
           <ul className="mt-[clamp(1.75rem,2.5vw,2.5rem)] flex flex-col gap-[1.25rem] border-t border-border/80 pt-[1.5rem]">
             {item.specs.map((spec, s) => (
               <li key={s} className="flex flex-col gap-[0.25rem]">
-                <p className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground">{spec.label}</p>
-                <p className="text-[length:var(--text-body)] leading-[1.4] font-medium [overflow-wrap:anywhere]">{spec.value}</p>
+                {spec.label ? (
+                  <>
+                    <p className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground">{spec.label}</p>
+                    <p className="text-[length:var(--text-body)] leading-[1.4] font-medium [overflow-wrap:anywhere]">{spec.value}</p>
+                  </>
+                ) : (
+                  <div className="flex items-center gap-3">
+                    <svg className="size-4 shrink-0 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <p className="text-[length:var(--text-body)] leading-[1.4] font-medium [overflow-wrap:anywhere]">{spec.value}</p>
+                  </div>
+                )}
               </li>
             ))}
           </ul>

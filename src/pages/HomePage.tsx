@@ -163,20 +163,16 @@ export default function HomePage() {
               period: "One-time payment",
               specs: [
                 {
-                  label: "Access",
-                  value: "Essentials community"
+                  value: "Full course access"
                 },
                 {
-                  label: "Curriculum",
-                  value: "Core video modules"
+                  value: "3 live group calls every week"
                 },
                 {
-                  label: "Group Calls",
-                  value: "1 live call per week"
-                },
-                {
-                  label: "1-on-1 Support",
                   value: "Open campaign board"
+                },
+                {
+                  value: "Private Discord community"
                 }
               ],
               button: {
@@ -193,20 +189,13 @@ export default function HomePage() {
               highlighted: true,
               specs: [
                 {
-                  label: "Access",
-                  value: "Private Elite community"
+                  value: "Everything in Essentials"
                 },
                 {
-                  label: "Curriculum",
-                  value: "Full 4-stage course"
+                  value: "1-on-1 calls with Caleb"
                 },
                 {
-                  label: "Group Calls",
-                  value: "3 calls per week"
-                },
-                {
-                  label: "1-on-1 Support",
-                  value: "WhatsApp and Discord"
+                  value: "Caleb's personal number for direct support"
                 }
               ],
               button: {
