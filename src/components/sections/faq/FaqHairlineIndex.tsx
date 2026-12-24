@@ -20,7 +20,7 @@ const FaqHairlineIndex = ({
   tag = "10 / Questions",
   title = "Before we start.",
   items = [
-    { title: "How long does a project take?", description: "A brand identity takes six to eight weeks. A website takes eight to twelve, depending on how many pages and how much custom motion it needs." },
+    { title: "What is UNDEFEATED?", description: "UNDEFEATED is a community for people making money online across UGC, e-commerce, trading, sales, social media and content." },
     { title: "Do you work with early stage teams?", description: "Yes. Some of our best work started before the company had a name. We scale the scope to the stage you are at." },
     { title: "Who will we work with day to day?", description: "A small senior team: one strategist, one designer and one developer, with a single lead who owns the timeline." },
     { title: "Can we edit the website ourselves?", description: "Every site ships on a CMS your team can use without us, with a short handover session and written notes." },
@@ -41,21 +41,19 @@ const FaqHairlineIndex = ({
       aria-label={ariaLabel ?? title}
       className={cn("relative py-[var(--section-space)] text-foreground", className)}
     >
-      <div className="kit-glass mx-auto grid w-[var(--container)] gap-[clamp(1.5rem,3vw,3rem)] p-[1.375rem] lg:grid-cols-12 lg:gap-[var(--gap)] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
-        <div className="flex flex-col lg:col-span-5">
+      <div className="kit-glass mx-auto grid w-[var(--container)] gap-8 p-[1.375rem] md:grid-cols-12 md:gap-10 lg:gap-12 lg:p-[clamp(2rem,3.5vw,3.5rem)]">
+        <div className="flex flex-col md:col-span-4 shrink-0 min-w-0 pr-2 lg:pr-4">
           {tag && (
             <div className="flex flex-wrap items-center gap-x-[14px] gap-y-1 font-mono text-[length:var(--text-label)] uppercase leading-[1.5] tracking-[var(--label-tracking)]">
-              {tag && (
-                <motion.p
-                  initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-                  whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: typing, ease: "linear" }}
-                  className="whitespace-nowrap"
-                >
-                  {tag}
-                </motion.p>
-              )}
+              <motion.p
+                initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
+                whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+                viewport={{ once: true }}
+                transition={{ duration: typing, ease: "linear" }}
+                className="whitespace-nowrap"
+              >
+                {tag}
+              </motion.p>
             </div>
           )}
           <motion.h2
@@ -64,10 +62,10 @@ const FaqHairlineIndex = ({
             whileInView="show"
             viewport={{ once: true }}
             transition={{ staggerChildren: 0.04, delayChildren: 0.15 }}
-            className="mt-7 max-w-[10em] text-[length:var(--text-h2)] leading-[1.05] lg:mt-10"
+            className="mt-4 font-[family-name:var(--font-heading)] text-lg sm:text-xl lg:text-2xl font-bold leading-snug tracking-tight uppercase text-foreground lg:mt-6 max-w-full break-words"
           >
             {words.map((word, index) => (
-              <div key={index} aria-hidden="true" className={cn("-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top", index < words.length - 1 && "mr-[0.25em]")}>
+              <div key={index} aria-hidden="true" className={cn("-mb-[0.15em] block overflow-hidden pb-[0.15em] align-top", index < words.length - 1 && "mb-1")}>
                 <motion.div variants={{ hidden: { y: "110%" }, show: { y: "0%" } }} transition={{ duration: slow, ease }} className="inline-block">
                   {word}
                 </motion.div>
@@ -75,7 +73,7 @@ const FaqHairlineIndex = ({
             ))}
           </motion.h2>
         </div>
-        <ul className="self-start border-t border-foreground/15 lg:col-span-7">
+        <ul className="self-start border-t border-foreground/15 md:col-span-8 min-w-0 w-full">
           {items.map((item, index) => {
             const isOpen = open === index;
             return (
