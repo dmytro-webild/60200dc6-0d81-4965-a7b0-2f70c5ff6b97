@@ -7,12 +7,13 @@ import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
+import UndefeatedLogoModel from "@/components/models/UndefeatedLogoModel";
 
 export default function HomePage() {
   return (
     <>
       <ModelStage
-        shape="ribbon"
+        model={<UndefeatedLogoModel />}
         fixed={{
           sm: {
             y: 0.8,
@@ -116,36 +117,8 @@ export default function HomePage() {
         <PricingScopeColumns
           tag="MEMBERSHIP TIERS"
           title="INVEST IN YOUR MINDSET"
-          description="Select the program tier that fits your goals, from free community access to elite private coaching."
+          description="Select the program tier that fits your goals, from core UGC training to elite private coaching."
           items={[
-            {
-              title: "Community",
-              description: "Undefeated community and UGC University open channels.",
-              price: "$0",
-              period: "Free access",
-              specs: [
-                {
-                  label: "Access",
-                  value: "Open Discord channels"
-                },
-                {
-                  label: "Curriculum",
-                  value: "Community discussions"
-                },
-                {
-                  label: "Group Calls",
-                  value: "None included"
-                },
-                {
-                  label: "1-on-1 Support",
-                  value: "Public community"
-                }
-              ],
-              button: {
-                text: "JOIN THE DISCORD",
-                href: "https://discord.gg/WxWZ4ugJj"
-              }
-            },
             {
               title: "Essentials",
               description: "Core video modules, UGC campaign board, and weekly group coaching.",
@@ -179,6 +152,8 @@ export default function HomePage() {
               description: "Full 4-stage course, 1-on-1 coaching with Caleb, and premium campaigns.",
               price: "$2,500",
               period: "One-time payment",
+              badge: "MOST COMPLETE",
+              highlighted: true,
               specs: [
                 {
                   label: "Access",
