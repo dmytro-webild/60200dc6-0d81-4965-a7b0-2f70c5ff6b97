@@ -17,11 +17,11 @@ export default function HomePage() {
         fixed={{
           x: 0.5,
           y: 0.44,
-          scale: 0.55,
+          scale: 0.31,
           sm: {
             x: 0.5,
             y: 0.38,
-            scale: 0.44,
+            scale: 0.25,
           },
           scroll: {
             rotate: 360,
@@ -252,7 +252,7 @@ export default function HomePage() {
             {
               title: "What is UNDEFEATED?",
               description:
-                "UNDEFEATED is an online money and mindset community for people building income streams online across UGC, e-commerce, trading, sales, social media, and content creation.",
+                "UNDEFEATED is a community for people making money online across UGC, e-commerce, trading, sales, social media and content.",
             },
             {
               title: "Is the Discord community free?",
