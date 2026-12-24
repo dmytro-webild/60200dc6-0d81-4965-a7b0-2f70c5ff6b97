@@ -53,7 +53,7 @@ const ProcessBentoPanels = ({
         )}
 
         <div className="mt-[1.75rem] flex flex-col gap-[1.5rem] lg:mt-[2.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[5rem]">
-          <h2 className="min-w-0 text-balance text-[length:var(--text-h2)] [overflow-wrap:anywhere]">
+          <h2 className="chrome-heading min-w-0 text-balance text-[length:var(--text-h2)] font-extrabold [overflow-wrap:anywhere]">
             {words.map((word, i) => (
               <Fragment key={i}>
                 <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
@@ -92,7 +92,7 @@ const ProcessBentoPanels = ({
               whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
               viewport={{ once: true, margin: "0px 0px -8% 0px" }}
               transition={{ duration: kit.slow, ease: kit.ease, delay: i * 0.08 }}
-              className={cn("flex min-h-[15rem] flex-col justify-between gap-[2rem] p-[1.75rem] lg:min-h-[19rem]", i === 0 ? "bg-accent text-accent-foreground" : "kit-card")}
+              className={cn("flex min-h-[15rem] flex-col justify-between gap-[2rem] p-[1.75rem] lg:min-h-[19rem] chrome-card")}
             >
               <p className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5]">{`${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}</p>
               <div className="flex flex-col gap-[0.75rem]">

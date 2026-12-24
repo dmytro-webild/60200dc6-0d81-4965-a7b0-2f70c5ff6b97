@@ -61,7 +61,7 @@ export default function FinalCta({
           </motion.p>
         )}
 
-        <h2 className="mt-[1.75rem] text-balance text-[length:var(--text-h2)] [overflow-wrap:anywhere] lg:mt-[2.5rem]">
+        <h2 className="chrome-heading mt-[1.75rem] text-balance text-[length:var(--text-h2)] font-extrabold [overflow-wrap:anywhere] lg:mt-[2.5rem]">
           {words.map((word, i) => (
             <Fragment key={i}>
               <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
@@ -104,7 +104,7 @@ export default function FinalCta({
               href={button.href}
               target={button.href.startsWith("http") ? "_blank" : undefined}
               rel={button.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="btn-primary group inline-flex items-center gap-[0.75rem] px-[2rem] py-[1.125rem] font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.2] font-semibold transition-all duration-300 hover:scale-[1.02]"
+              className="chrome-btn group inline-flex items-center gap-[0.75rem] px-[2rem] py-[1.125rem] font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.2] font-semibold transition-all duration-300 hover:scale-[1.02] rounded-md"
             >
               <span>{button.text}</span>
               <svg aria-hidden="true" viewBox="0 0 12 12" className="size-[0.75rem] shrink-0 transition-transform duration-300 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" fill="none" stroke="currentColor" strokeWidth="1.5">

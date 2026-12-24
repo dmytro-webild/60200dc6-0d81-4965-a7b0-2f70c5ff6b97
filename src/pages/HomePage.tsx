@@ -6,10 +6,15 @@ import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import FinalCta from "@/components/sections/contact/FinalCta";
 import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
+import CrossedTextBands from "@/components/sections/CrossedTextBands";
+import CustomChromeCursor from "@/components/ui/CustomChromeCursor";
 
 export default function HomePage() {
   return (
     <>
+      {/* Desktop Custom Chrome Cursor */}
+      <CustomChromeCursor />
+
       {/* 3D Chrome uD Logo Model - Hero Focal Point */}
       <ModelStage
         src="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/models/179061d8-ca04-4e3e-a796-4d7c98847442.glb"
@@ -17,6 +22,11 @@ export default function HomePage() {
           x: 0.72,
           y: 0.5,
           scale: 0.65,
+          md: {
+            x: 0.78,
+            y: 0.48,
+            scale: 0.36,
+          },
           sm: {
             x: 0.5,
             y: 0.42,
@@ -35,6 +45,9 @@ export default function HomePage() {
           sm: 1.25,
         }}
       />
+
+      {/* Background grain noise overlay */}
+      <div className="pointer-events-none fixed inset-0 z-[40] bg-grain-overlay opacity-30 mix-blend-overlay" />
 
       <LoaderWordmarkHandoff brand="UNDEFEATED" />
 
@@ -70,7 +83,7 @@ export default function HomePage() {
         data-webild-section="SkillTracksSection"
         data-webild-section-id="SkillTracksSection-1"
         data-section="tracks"
-        className="relative z-[45]"
+        className="relative z-[45] chrome-section-glow"
       >
         <SkillTracksSection
           tag="02 / COMMUNITY TRACKS"
@@ -79,13 +92,16 @@ export default function HomePage() {
         />
       </div>
 
+      {/* CROSSED SCROLLING CHROME TEXT BANDS */}
+      <CrossedTextBands />
+
       {/* 3. WHAT WE DO */}
       <div
         id="what-we-do"
         data-webild-section="ProcessBentoPanels"
         data-webild-section-id="ProcessBentoPanels-1"
         data-section="what-we-do"
-        className="relative z-[45]"
+        className="relative z-[45] chrome-section-glow"
       >
         <ProcessBentoPanels
           tag="03 / WHAT WE DO"
@@ -117,7 +133,7 @@ export default function HomePage() {
         data-webild-section="UgcUniversitySection"
         data-webild-section-id="UgcUniversitySection-1"
         data-section="ugc-university"
-        className="relative z-[45] py-[var(--section-space)]"
+        className="relative z-[45] py-[var(--section-space)] chrome-section-glow"
       >
         <div className="mx-auto w-[var(--container)]">
           {/* UGC University Banner Intro */}
@@ -127,7 +143,7 @@ export default function HomePage() {
             </span>
             <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <h2 className="text-[length:var(--text-h2)] font-bold tracking-tight text-foreground">
+                <h2 className="chrome-heading text-[length:var(--text-h2)] font-extrabold tracking-tight">
                   UGC UNIVERSITY
                 </h2>
                 <p className="mt-2 text-[length:var(--text-body-lg)] font-medium text-foreground/90">
@@ -145,23 +161,23 @@ export default function HomePage() {
                 THE UGC METHOD
               </p>
               <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-                <div className="kit-card flex flex-col p-6">
+                <div className="chrome-card flex flex-col p-6">
                   <span className="font-mono text-[0.75rem] font-bold text-foreground">01</span>
-                  <h3 className="mt-2 text-[length:var(--text-h3)] font-bold">Position</h3>
+                  <h3 className="mt-2 text-[length:var(--text-h3)] font-extrabold text-white">Position</h3>
                   <p className="mt-2 text-[length:var(--text-body)] text-muted-foreground">
                     Pick a high-value niche brands already spend on.
                   </p>
                 </div>
-                <div className="kit-card flex flex-col p-6">
+                <div className="chrome-card flex flex-col p-6">
                   <span className="font-mono text-[0.75rem] font-bold text-foreground">02</span>
-                  <h3 className="mt-2 text-[length:var(--text-h3)] font-bold">Produce</h3>
+                  <h3 className="mt-2 text-[length:var(--text-h3)] font-extrabold text-white">Produce</h3>
                   <p className="mt-2 text-[length:var(--text-body)] text-muted-foreground">
                     Recreate proven formats that land deals, post at volume.
                   </p>
                 </div>
-                <div className="kit-card flex flex-col p-6">
+                <div className="chrome-card flex flex-col p-6">
                   <span className="font-mono text-[0.75rem] font-bold text-foreground">03</span>
-                  <h3 className="mt-2 text-[length:var(--text-h3)] font-bold">Pitch</h3>
+                  <h3 className="mt-2 text-[length:var(--text-h3)] font-extrabold text-white">Pitch</h3>
                   <p className="mt-2 text-[length:var(--text-body)] text-muted-foreground">
                     Go straight to brands and close.
                   </p>
