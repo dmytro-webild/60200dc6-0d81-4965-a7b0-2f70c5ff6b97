@@ -10,17 +10,17 @@ import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 export default function HomePage() {
   return (
     <>
-      {/* 3D Chrome uD Logo Model - Centered Hero Focal Point */}
+      {/* 3D Chrome uD Logo Model - Hero Focal Point */}
       <ModelStage
         src="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/models/179061d8-ca04-4e3e-a796-4d7c98847442.glb"
         fixed={{
-          x: 0.5,
-          y: 0.44,
-          scale: 0.31,
+          x: 0.77,
+          y: 0.5,
+          scale: 0.5,
           sm: {
             x: 0.5,
-            y: 0.38,
-            scale: 0.25,
+            y: 0.42,
+            scale: 0.4,
           },
           scroll: {
             rotate: 360,
