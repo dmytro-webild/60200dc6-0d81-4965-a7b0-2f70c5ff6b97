@@ -82,8 +82,8 @@ const DEG = Math.PI / 180;
 const ENV = 1;
 const CALM = typeof window === "undefined" ? null : window.matchMedia("(prefers-reduced-motion: reduce)");
 const METAL =/metal|steel|chrome|silver|gold|alumin|brass|copper|titan/i;
-const FIXED_LG: Spot = { x: 0.72, y: 0.5, scale: 0.62 };
-const FIXED_SM: Spot = { x: 0.5, y: 0.6, scale: 0.74 };
+const FIXED_LG: Spot = { x: 0.72, y: 0.5, scale: 0.65 };
+const FIXED_SM: Spot = { x: 0.5, y: 0.42, scale: 0.4 };
 
 const WATCH_DIR = "https://storage.googleapis.com/webild/default/models/watch/";
 export const MODEL_URL = `${WATCH_DIR}model.83f47b74d9ca.glb`;
@@ -331,7 +331,7 @@ const sample = (store: Store, s: number) => {
 const scan = (store: Store) => {
   const vh = store.stage?.clientHeight || window.innerHeight;
   const vw = window.innerWidth;
-  const small = vw < 880;
+  const small = vw < 1024;
   const max = Math.max(0, document.documentElement.scrollHeight - vh);
   const keys: Key[] = [];
   const parts: PartEl[] = [];
@@ -491,7 +491,7 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
   }, [rig, source, build, invalidate]);
 
   useEffect(() => {
-    if (rig.tris > 150000 && window.innerWidth < 880) setDpr(1);
+    if (rig.tris > 150000 && window.innerWidth < 1024) setDpr(1);
   }, [rig, setDpr]);
 
   useEffect(() => {
@@ -649,7 +649,7 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
     const fl = CALM?.matches ? 0 : tilt * (1 - F) * (root.visible ? 1 : 0);
     let scale: number;
     if (motion) {
-      const spot = vw < 880 ? motion.sm : motion.lg;
+      const spot = vw < 1024 ? motion.sm : motion.lg;
       const reach = spot.scale * Math.min(vw, vh) * pose.scale * restUpp;
       const drift = fl * motion.float;
       const lean = tilt * motion.pointer;
@@ -766,7 +766,7 @@ const NO_FINISHES: Finishes = {};
 const NO_HIDE: string[] = [];
 
 export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26, finishes, hide, shape, fixed, autoRotate = 5.5, float = 1, pointer = 1, dpr, scale = 1, skipIntro = false }: ModelStageProps) {
-  const [dprRange] = useState<[number, number]>(() => [1, dpr ? (typeof window !== "undefined" && window.innerWidth < 880 ? dpr.sm : dpr.lg) : 1.5]);
+  const [dprRange] = useState<[number, number]>(() => [1, dpr ? (typeof window !== "undefined" && window.innerWidth < 1024 ? dpr.sm : dpr.lg) : 1.5]);
   const watch = src === MODEL_URL;
   node ??= watch ? "theWatch" : undefined;
   finishes ??= NO_FINISHES;

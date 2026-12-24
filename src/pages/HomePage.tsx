@@ -14,9 +14,9 @@ export default function HomePage() {
       <ModelStage
         src="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/models/179061d8-ca04-4e3e-a796-4d7c98847442.glb"
         fixed={{
-          x: 0.77,
+          x: 0.72,
           y: 0.5,
-          scale: 0.5,
+          scale: 0.65,
           sm: {
             x: 0.5,
             y: 0.42,
