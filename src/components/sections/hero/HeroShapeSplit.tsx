@@ -16,6 +16,7 @@ type HeroShapeSplitProps = {
   secondaryButton?: Button;
   scrollLabel?: string;
   introDelay?: number;
+  align?: "left" | "center";
   ariaLabel?: string;
   className?: string;
 };
@@ -24,13 +25,16 @@ const RollLink = ({ text, href, show, delay }: Button & { show: boolean; delay: 
   const reduce = useReducedMotion();
   const { ease, slow } = useKitMotion();
   const letters = Array.from(text);
+  const isExternal = href.startsWith("http");
   return (
     <motion.a
       href={href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
       initial={reduce ? false : { opacity: 0, y: 16 }}
       animate={show ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: slow, ease, delay }}
-      className="btn-link group w-full max-w-[15.5rem] justify-between gap-[1rem] border-b border-foreground/25 py-[0.75rem] lg:w-[12.75rem] lg:py-[0.5rem]"
+      className="btn-link group flex w-full max-w-[20rem] items-center justify-between gap-[1rem] border-b border-foreground/30 py-[0.75rem] font-mono text-[length:var(--text-label)] uppercase font-semibold lg:w-auto lg:min-w-[14.5rem] lg:px-2 lg:py-[0.6rem]"
     >
       <div className="relative min-w-0 overflow-hidden">
         <p className="sr-only">{text}</p>
@@ -47,8 +51,8 @@ const RollLink = ({ text, href, show, delay }: Button & { show: boolean; delay: 
           ))}
         </div>
       </div>
-      <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" className="size-[0.75rem] shrink-0 transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
-        <path d="M2.5 9.5l7-7M3.5 2.5h6v6" stroke="currentColor" strokeWidth="1" />
+      <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" className="size-[0.875rem] shrink-0 transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
+        <path d="M2.5 9.5l7-7M3.5 2.5h6v6" stroke="currentColor" strokeWidth="1.25" />
       </svg>
     </motion.a>
   );
@@ -62,6 +66,7 @@ const HeroShapeSplit = ({
   secondaryButton = { text: "See our work", href: "#gallery" },
   scrollLabel = "Scroll to discover",
   introDelay = 0,
+  align = "left",
   ariaLabel,
   className,
 }: HeroShapeSplitProps) => {
@@ -82,14 +87,23 @@ const HeroShapeSplit = ({
     };
   }, [go, introDelay]);
 
+  const isCenter = align === "center";
+
   return (
     <section
       aria-label={ariaLabel ?? "Intro"}
       className={cn("relative overflow-x-clip text-foreground", className)}
     >
       <div className="relative min-h-svh overflow-hidden">
-        <div className="relative mx-auto flex min-h-svh w-[var(--container)] flex-col pb-[clamp(4rem,12svh,7rem)] pt-[clamp(6.5rem,15svh,10rem)] lg:pt-[clamp(7rem,17svh,10rem)]">
-          <div className="relative z-10 flex flex-col items-start lg:w-1/2 lg:pr-[var(--gap)]">
+        <div className="relative mx-auto flex min-h-svh w-[var(--container)] flex-col pb-[clamp(4rem,12svh,7rem)] pt-[clamp(6.5rem,15svh,10rem)] lg:pt-[clamp(7.5rem,18svh,11rem)]">
+          <div
+            className={cn(
+              "relative z-10 flex flex-col",
+              isCenter
+                ? "mx-auto items-center text-center max-w-4xl"
+                : "items-start lg:w-3/5 lg:pr-[var(--gap)]"
+            )}
+          >
             <div className="flex items-center gap-[0.875rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
               <p className="sr-only">{tag}</p>
               <div aria-hidden="true" className="flex whitespace-nowrap">
@@ -109,7 +123,7 @@ const HeroShapeSplit = ({
 
             <h1
               aria-label={title}
-              className="mt-[1.75rem] text-balance text-[length:calc(var(--text-h1)*0.85)] leading-[1] tracking-[-0.05em] [overflow-wrap:anywhere] lg:mt-[2.5rem]"
+              className="mt-[1.75rem] text-balance text-[length:calc(var(--text-h1)*0.85)] leading-[0.98] tracking-[-0.05em] [overflow-wrap:anywhere] lg:mt-[2.25rem] font-bold"
             >
               {words.map((word, i) => (
                 <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
@@ -129,14 +143,19 @@ const HeroShapeSplit = ({
                 initial={reduce ? false : { opacity: 0, y: 16 }}
                 animate={go ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: slow, ease, delay: 0.12 }}
-                className="mt-[1.25rem] max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] lg:mt-[1.5rem]"
+                className="mt-[1.25rem] max-w-[36rem] text-balance text-[length:var(--text-body)] leading-[1.55] tracking-[-0.025em] text-muted-foreground lg:mt-[1.5rem]"
               >
                 {description}
               </motion.p>
             )}
 
             {(primaryButton || secondaryButton) && (
-              <div className="mt-[1.5rem] flex w-full flex-col lg:mt-[2.25rem] lg:flex-row lg:flex-wrap lg:gap-x-[1.5rem] lg:gap-y-[1rem]">
+              <div
+                className={cn(
+                  "mt-[1.75rem] flex w-full flex-col lg:mt-[2.5rem] lg:flex-row lg:flex-wrap lg:gap-x-[1.75rem] lg:gap-y-[1rem]",
+                  isCenter ? "items-center justify-center" : "items-start"
+                )}
+              >
                 {primaryButton && <RollLink {...primaryButton} show={go} delay={0.2} />}
                 {secondaryButton && <RollLink {...secondaryButton} show={go} delay={0.26} />}
               </div>

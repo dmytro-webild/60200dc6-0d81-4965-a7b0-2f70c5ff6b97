@@ -9,12 +9,16 @@ export default function Layout() {
           brand="UNDEFEATED"
           navItems={[
             {
-              name: "Method",
-              href: "#method"
+              name: "Tracks",
+              href: "#tracks"
             },
             {
-              name: "Inside",
-              href: "#inside"
+              name: "What We Do",
+              href: "#what-we-do"
+            },
+            {
+              name: "UGC University",
+              href: "#ugc-university"
             },
             {
               name: "Pricing",

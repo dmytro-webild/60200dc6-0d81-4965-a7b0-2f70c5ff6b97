@@ -1,158 +1,188 @@
 import HeroShapeSplit from "@/components/sections/hero/HeroShapeSplit";
-import WhatIsUgc from "@/components/sections/features/WhatIsUgc";
+import SkillTracksSection from "@/components/sections/features/SkillTracksSection";
 import ProcessBentoPanels from "@/components/sections/features/ProcessBentoPanels";
-import WhatsInside from "@/components/sections/features/WhatsInside";
 import PricingScopeColumns from "@/components/sections/pricing/PricingScopeColumns";
 import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import FinalCta from "@/components/sections/contact/FinalCta";
 import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 import UndefeatedLogoModel from "@/components/models/UndefeatedLogoModel";
-import { Users, Smartphone, Megaphone, PlayCircle, Video, LayoutGrid, MessageSquareCheck, MessageCircle } from "lucide-react";
 
 export default function HomePage() {
   return (
     <>
+      {/* 3D Chrome uD Logo Model - Centered Hero Focal Point */}
       <ModelStage
         model={<UndefeatedLogoModel />}
         fixed={{
+          x: 0.5,
+          y: 0.44,
+          scale: 2.2,
           sm: {
-            y: 0.8,
-            scale: 0.7
+            x: 0.5,
+            y: 0.38,
+            scale: 1.75,
           },
           scroll: {
-            rotate: 540,
-            tilt: 14,
-            scale: 0.08,
-            x: 0.05
-          }
+            rotate: 360,
+            tilt: 12,
+            scale: -0.15,
+            x: 0,
+          },
         }}
+        autoRotate={3.5}
         dpr={{
           lg: 1.5,
-          sm: 1.25
+          sm: 1.25,
         }}
       />
 
-      <LoaderWordmarkHandoff
-        brand="UNDEFEATED"
-      />
+      <LoaderWordmarkHandoff brand="UNDEFEATED" />
 
       {/* 1. HERO */}
-      <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
+      <div
+        id="hero"
+        data-webild-section="HeroShapeSplit"
+        data-webild-section-id="HeroShapeSplit-1"
+        data-section="hero"
+        className="relative z-[45]"
+      >
         <HeroShapeSplit
-          tag="UGC UNIVERSITY BY UNDEFEATED"
-          title="GET PAID BY BRANDS. ZERO FOLLOWERS NEEDED."
-          description="Learn to film UGC that brands pay for, using just your phone."
+          tag="ONLINE MONEY + MINDSET COMMUNITY"
+          title="STAY UNDEFEATED"
+          description="A community for people making money online, every way it can be made. Learn from members already doing it, and build the mindset to stay in the game."
           primaryButton={{
-            text: "SEE THE PROGRAMS",
-            href: "#pricing"
+            text: "JOIN THE DISCORD, FREE",
+            href: "https://discord.gg/WxWZ4ugJj",
           }}
           secondaryButton={{
-            text: "JOIN THE DISCORD, FREE",
-            href: "https://discord.gg/WxWZ4ugJj"
+            text: "EXPLORE UGC UNIVERSITY",
+            href: "#ugc-university",
           }}
           scrollLabel="SCROLL TO DISCOVER"
+          align="left"
           introDelay={0}
         />
       </div>
 
-      {/* 2. WHAT IS UGC */}
-      <div id="what-is-ugc" data-webild-section="WhatIsUgc" data-webild-section-id="WhatIsUgc-1" data-section="what-is-ugc" className="relative z-[45]">
-        <WhatIsUgc
-          tag="02 / THE FOUNDATION"
-          title="WHAT IS UGC"
-          description="User-Generated Content is short-form video that brands pay creators to film, then run as paid advertising."
-          items={[
-            {
-              title: "Brands pay for content, not followers",
-              subtitle: "ZERO AUDIENCE REQUIRED",
-              description: "Brands don't buy your social reach—they buy high-converting video assets to run on their official ad accounts.",
-              icon: Users
-            },
-            {
-              title: "You film on your phone",
-              subtitle: "NO GEAR NEEDED",
-              description: "No expensive camera gear or studios required. Modern smartphones produce high-performing organic ad visuals.",
-              icon: Smartphone
-            },
-            {
-              title: "Brands run your videos as ads",
-              subtitle: "HIGH-DEMAND MARKET",
-              description: "E-commerce brands spend thousands daily testing new ad hooks and pay creators monthly retainers for fresh content.",
-              icon: Megaphone
-            }
-          ]}
+      {/* 2. SKILL / MONEY & MINDSET TRACKS (Horizontal Scroll Tracks) */}
+      <div
+        id="tracks"
+        data-webild-section="SkillTracksSection"
+        data-webild-section-id="SkillTracksSection-1"
+        data-section="tracks"
+        className="relative z-[45]"
+      >
+        <SkillTracksSection
+          tag="02 / COMMUNITY TRACKS"
+          title="EVERY WAY TO WIN ONLINE"
+          description="Learn every business model making money online. Connect with community members executing these exact tracks every day."
         />
       </div>
 
-      {/* 3. THE UGC METHOD */}
-      <div id="method" data-webild-section="ProcessBentoPanels" data-webild-section-id="ProcessBentoPanels-1" data-section="method" className="relative z-[45]">
+      {/* 3. WHAT WE DO */}
+      <div
+        id="what-we-do"
+        data-webild-section="ProcessBentoPanels"
+        data-webild-section-id="ProcessBentoPanels-1"
+        data-section="what-we-do"
+        className="relative z-[45]"
+      >
         <ProcessBentoPanels
-          tag="03 / THE UGC METHOD"
-          title="THE UGC METHOD"
-          description="The exact 3-step framework for landing consistent brand deals."
+          tag="03 / WHAT WE DO"
+          title="WHAT WE DO"
+          description="Three principles that keep UNDEFEATED members consistently winning online."
           items={[
             {
-              title: "01 Position",
-              description: "Pick a high-value niche brands already spend on."
+              title: "01 Learn it",
+              description:
+                "Access battle-tested blueprints, video modules, and live insights across every online business model.",
             },
             {
-              title: "02 Produce",
-              description: "Recreate proven formats that land deals, post at volume."
+              title: "02 Share it",
+              description:
+                "Exchange winning tactics, active brand deals, market setups, and strategies inside our private community.",
             },
             {
-              title: "03 Pitch",
-              description: "Go straight to brands and close."
-            }
+              title: "03 Stay in it",
+              description:
+                "Build ironclad mental discipline, long-term accountability, and the mindset required to stay undefeated.",
+            },
           ]}
         />
       </div>
 
-      {/* 4. WHAT'S INSIDE */}
-      <div id="inside" data-webild-section="WhatsInside" data-webild-section-id="WhatsInside-1" data-section="inside" className="relative z-[45]">
-        <WhatsInside
-          tag="04 / PROGRAM ARCHITECTURE"
-          title="WHAT'S INSIDE"
-          description="Classroom video modules, live group calls, campaign board, accountability, and private Discord community."
-          items={[
-            {
-              title: "Classroom video modules",
-              category: "CURRICULUM",
-              description: "Step-by-step video lessons detailing positioning, filming techniques, high-converting ad hooks, and contract scripts.",
-              icon: PlayCircle
-            },
-            {
-              title: "Live group calls",
-              category: "COACHING",
-              description: "Weekly interactive group strategy sessions, Q&As, and live script breakdowns with Caleb and top creators.",
-              icon: Video
-            },
-            {
-              title: "Campaign board",
-              category: "DEAL PIPELINE",
-              description: "Access open, active brand campaigns directly seeking UGC creators ready to film and get paid immediately.",
-              icon: LayoutGrid
-            },
-            {
-              title: "Accountability + feedback",
-              category: "SUPPORT",
-              description: "Dedicated channels to get direct feedback on your video hooks, angles, and brand pitch decks before sending to clients.",
-              icon: MessageSquareCheck
-            },
-            {
-              title: "Private Discord community",
-              category: "NETWORK",
-              description: "24/7 access to an undefeated network of creators, sharing brand leads, winning pitch templates, and daily motivation.",
-              icon: MessageCircle
-            }
-          ]}
-        />
+      {/* 4. UGC UNIVERSITY (Program inside Undefeated) */}
+      <div
+        id="ugc-university"
+        data-webild-section="UgcUniversitySection"
+        data-webild-section-id="UgcUniversitySection-1"
+        data-section="ugc-university"
+        className="relative z-[45] py-[var(--section-space)]"
+      >
+        <div className="mx-auto w-[var(--container)]">
+          {/* UGC University Banner Intro */}
+          <div className="kit-glass flex flex-col p-[1.375rem] lg:p-[clamp(2rem,3vw,3rem)]">
+            <span className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">
+              04 / FEATURED PROGRAM
+            </span>
+            <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <h2 className="text-[length:var(--text-h2)] font-bold tracking-tight text-foreground">
+                  UGC UNIVERSITY
+                </h2>
+                <p className="mt-2 text-[length:var(--text-body-lg)] font-medium text-foreground/90">
+                  Get paid by brands to make content, even with zero followers.
+                </p>
+              </div>
+              <p className="max-w-[28rem] text-[length:var(--text-body)] text-muted-foreground">
+                One of UNDEFEATED&apos;s flagship specialized training programs. Learn to film high-converting UGC videos using just your smartphone.
+              </p>
+            </div>
+
+            {/* UGC Method: Position / Produce / Pitch */}
+            <div className="mt-10 border-t border-border/80 pt-8">
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground">
+                THE UGC METHOD
+              </p>
+              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div className="kit-card flex flex-col p-6">
+                  <span className="font-mono text-[0.75rem] font-bold text-foreground">01</span>
+                  <h3 className="mt-2 text-[length:var(--text-h3)] font-bold">Position</h3>
+                  <p className="mt-2 text-[length:var(--text-body)] text-muted-foreground">
+                    Pick a high-value niche brands already spend on.
+                  </p>
+                </div>
+                <div className="kit-card flex flex-col p-6">
+                  <span className="font-mono text-[0.75rem] font-bold text-foreground">02</span>
+                  <h3 className="mt-2 text-[length:var(--text-h3)] font-bold">Produce</h3>
+                  <p className="mt-2 text-[length:var(--text-body)] text-muted-foreground">
+                    Recreate proven formats that land deals, post at volume.
+                  </p>
+                </div>
+                <div className="kit-card flex flex-col p-6">
+                  <span className="font-mono text-[0.75rem] font-bold text-foreground">03</span>
+                  <h3 className="mt-2 text-[length:var(--text-h3)] font-bold">Pitch</h3>
+                  <p className="mt-2 text-[length:var(--text-body)] text-muted-foreground">
+                    Go straight to brands and close.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* 5. PRICING */}
-      <div id="pricing" data-webild-section="PricingScopeColumns" data-webild-section-id="PricingScopeColumns-1" data-section="pricing" className="relative z-[45]">
+      {/* 4b. PRICING TIERS */}
+      <div
+        id="pricing"
+        data-webild-section="PricingScopeColumns"
+        data-webild-section-id="PricingScopeColumns-1"
+        data-section="pricing"
+        className="relative z-[45]"
+      >
         <PricingScopeColumns
-          tag="05 / MEMBERSHIP TIERS"
+          tag="05 / UGC UNIVERSITY PRICING"
           title="INVEST IN YOUR MINDSET"
           description="Select the program tier that fits your goals, from core UGC training to elite private coaching."
           items={[
@@ -163,22 +193,22 @@ export default function HomePage() {
               period: "One-time payment",
               specs: [
                 {
-                  value: "Full course access"
+                  value: "Full course access",
                 },
                 {
-                  value: "3 live group calls every week"
+                  value: "3 live group calls every week",
                 },
                 {
-                  value: "Open campaign board"
+                  value: "Open campaign board",
                 },
                 {
-                  value: "Private Discord community"
-                }
+                  value: "Private Discord community",
+                },
               ],
               button: {
                 text: "GET ESSENTIALS",
-                href: "https://whop.com/theofficialundefeated/ugc-university-essentials/"
-              }
+                href: "https://whop.com/theofficialundefeated/ugc-university-essentials/",
+              },
             },
             {
               title: "Elite",
@@ -189,59 +219,80 @@ export default function HomePage() {
               highlighted: true,
               specs: [
                 {
-                  value: "Everything in Essentials"
+                  value: "Everything in Essentials",
                 },
                 {
-                  value: "1-on-1 calls with Caleb"
+                  value: "1-on-1 calls with Caleb",
                 },
                 {
-                  value: "Caleb's personal number for direct support"
-                }
+                  value: "Caleb's personal number for direct support",
+                },
               ],
               button: {
                 text: "BOOK A CALL",
-                href: "https://join.theundefeated.co/ugc-coaching"
-              }
-            }
+                href: "https://join.theundefeated.co/ugc-coaching",
+              },
+            },
           ]}
         />
       </div>
 
-      {/* 6. FAQ */}
-      <div id="faq" data-webild-section="FaqHairlineIndex" data-webild-section-id="FaqHairlineIndex-1" data-section="faq" className="relative z-[45]">
+      {/* 5. FAQ */}
+      <div
+        id="faq"
+        data-webild-section="FaqHairlineIndex"
+        data-webild-section-id="FaqHairlineIndex-1"
+        data-section="faq"
+        className="relative z-[45]"
+      >
         <FaqHairlineIndex
           tag="06 / QUESTIONS"
           title="FREQUENTLY ASKED"
           items={[
             {
-              title: "Do I need followers?",
-              description: "No. Brands are looking for content, not clout."
+              title: "What is UNDEFEATED?",
+              description:
+                "UNDEFEATED is an online money and mindset community for people building income streams online across UGC, e-commerce, trading, sales, social media, and content creation.",
             },
             {
-              title: "Do I need expensive gear?",
-              description: "No, a modern phone works perfectly."
+              title: "Is the Discord community free?",
+              description:
+                "Yes, the main UNDEFEATED Discord community is free to join.",
             },
             {
-              title: "How fast is a first deal?",
-              description: "Realistically two weeks to a month, depending on consistency and niche."
+              title: "What is UGC University?",
+              description:
+                "UGC University is a specialized program within Undefeated teaching creators how to film high-converting videos and land paid brand deals with zero followers.",
             },
             {
-              title: "Is income guaranteed?",
-              description: "No, it's real work and depends on your input."
-            }
+              title: "Do I need followers for UGC?",
+              description:
+                "No. Brands buy content to run as paid ads on their own accounts, not your audience reach.",
+            },
+            {
+              title: "Do I need expensive camera gear?",
+              description:
+                "No, a modern smartphone is all you need to start producing client-ready ad visuals.",
+            },
           ]}
         />
       </div>
 
-      {/* 7. FINAL CTA */}
-      <div id="final-cta" data-webild-section="FinalCta" data-webild-section-id="FinalCta-1" data-section="final-cta" className="relative z-[45]">
+      {/* 6. FINAL CTA & FOOTER */}
+      <div
+        id="final-cta"
+        data-webild-section="FinalCta"
+        data-webild-section-id="FinalCta-1"
+        data-section="final-cta"
+        className="relative z-[45]"
+      >
         <FinalCta
           tag="07 / JOIN UNDEFEATED"
-          title="STAY UNDEFEATED"
-          description="Join the community and start building your UGC income today."
+          title="THE DISCORD IS OPEN"
+          description="Join the undefeated online money + mindset community today."
           button={{
             text: "JOIN THE DISCORD, FREE",
-            href: "https://discord.gg/WxWZ4ugJj"
+            href: "https://discord.gg/WxWZ4ugJj",
           }}
         />
       </div>
