@@ -1,4 +1,6 @@
-import { Fragment, useState, type MouseEvent } from "react";
+"use client";
+
+import { Fragment, useState, useEffect, useRef, type MouseEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -28,12 +30,74 @@ type PricingScopeColumnsProps = {
   className?: string;
 };
 
+const CountUpPrice = ({ price, reduce }: { price: string; reduce: boolean }) => {
+  const [displayPrice, setDisplayPrice] = useState(reduce ? price : "$0");
+  const ref = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (reduce) {
+      setDisplayPrice(price);
+      return;
+    }
+    const match = price.match(/\d[\d,]*/);
+    if (!match) {
+      setDisplayPrice(price);
+      return;
+    }
+    const rawVal = match[0].replace(/,/g, "");
+    const target = parseInt(rawVal, 10);
+    const matchIndex = match.index ?? 0;
+    const prefix = price.slice(0, matchIndex);
+    const suffix = price.slice(matchIndex + match[0].length);
+
+    let startTimestamp: number | null = null;
+    const duration = 1200;
+    let animId: number;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          const step = (timestamp: number) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            const easeOut = 1 - Math.pow(1 - progress, 3);
+            const current = Math.floor(easeOut * target);
+            setDisplayPrice(`${prefix}${current.toLocaleString()}${suffix}`);
+            if (progress < 1) {
+              animId = requestAnimationFrame(step);
+            }
+          };
+          animId = requestAnimationFrame(step);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+
+    return () => {
+      observer.disconnect();
+      if (animId) cancelAnimationFrame(animId);
+    };
+  }, [price, reduce]);
+
+  return (
+    <p
+      ref={ref}
+      className="whitespace-nowrap text-[length:min(var(--text-h2),17cqi)] font-extrabold leading-[1] tracking-[var(--heading-tracking)] text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.3)]"
+    >
+      {displayPrice}
+    </p>
+  );
+};
+
 const TiltGlowCard = ({ item, index, kit, reduce }: { item: Plan; index: number; kit: ReturnType<typeof useKitMotion>; reduce: boolean }) => {
   const [transform, setTransform] = useState("perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)");
   const [glow, setGlow] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (reduce) return;
+    if (reduce || typeof window !== "undefined" && window.innerWidth < 1024) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -80,10 +144,10 @@ const TiltGlowCard = ({ item, index, kit, reduce }: { item: Plan; index: number;
           transformStyle: "preserve-3d",
         }}
         className={cn(
-          "relative kit-card flex h-full flex-col p-[clamp(1.5rem,2.2vw,2.25rem)] overflow-hidden [container-type:inline-size]",
+          "relative flex h-full flex-col p-[clamp(1.5rem,2.2vw,2.25rem)] overflow-hidden [container-type:inline-size]",
           item.highlighted
-            ? "border-accent/90 bg-accent/5 shadow-[0_0_40px_rgba(255,255,255,0.08)]"
-            : "border-border hover:border-foreground/40"
+            ? "chrome-elite-card shadow-[0_0_50px_rgba(255,255,255,0.18)]"
+            : "chrome-card hover:border-white/40"
         )}
       >
         {/* Radial glow spotlight effect */}
@@ -91,41 +155,41 @@ const TiltGlowCard = ({ item, index, kit, reduce }: { item: Plan; index: number;
           className="pointer-events-none absolute -inset-px transition-opacity duration-300 rounded-[inherit] z-10"
           style={{
             opacity: glow.opacity,
-            background: `radial-gradient(500px circle at ${glow.x}% ${glow.y}%, rgba(255, 255, 255, 0.14), transparent 45%)`,
+            background: `radial-gradient(500px circle at ${glow.x}% ${glow.y}%, rgba(255, 255, 255, 0.2), transparent 45%)`,
           }}
         />
 
         {item.badge && (
-          <div className="mb-4 self-start">
-            <span className="inline-block rounded-full bg-foreground text-background px-3 py-1 font-mono text-[0.7rem] uppercase font-bold tracking-widest">
+          <div className="mb-4 self-start z-20">
+            <span className="inline-block rounded-full bg-white text-black px-3.5 py-1 font-mono text-[0.7rem] uppercase font-bold tracking-widest shadow-[0_0_15px_rgba(255,255,255,0.5)]">
               {item.badge}
             </span>
           </div>
         )}
 
-        <h3 className="text-balance text-[length:var(--text-h3)] font-bold leading-[1.1] [overflow-wrap:anywhere]">{item.title}</h3>
-        {item.description && <p className="mt-[1rem] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{item.description}</p>}
+        <h3 className="text-balance text-[length:var(--text-h3)] font-extrabold leading-[1.1] [overflow-wrap:anywhere] text-white">{item.title}</h3>
+        {item.description && <p className="mt-[1rem] text-[length:var(--text-body)] leading-[1.5] text-zinc-300">{item.description}</p>}
         
         <div className="mt-[clamp(2rem,3vw,3rem)]">
-          <p className="whitespace-nowrap text-[length:min(var(--text-h2),17cqi)] font-bold leading-[1] tracking-[var(--heading-tracking)]">{item.price}</p>
-          {item.period && <p className="mt-[0.75rem] whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground">{item.period}</p>}
+          <CountUpPrice price={item.price} reduce={reduce} />
+          {item.period && <p className="mt-[0.75rem] whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5] text-zinc-400">{item.period}</p>}
         </div>
 
         {item.specs && item.specs.length > 0 && (
-          <ul className="mt-[clamp(1.75rem,2.5vw,2.5rem)] flex flex-col gap-[1.25rem] border-t border-border/80 pt-[1.5rem]">
+          <ul className="mt-[clamp(1.75rem,2.5vw,2.5rem)] flex flex-col gap-[1.25rem] border-t border-white/15 pt-[1.5rem]">
             {item.specs.map((spec, s) => (
               <li key={s} className="flex flex-col gap-[0.25rem]">
                 {spec.label ? (
                   <>
-                    <p className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground">{spec.label}</p>
-                    <p className="text-[length:var(--text-body)] leading-[1.4] font-medium [overflow-wrap:anywhere]">{spec.value}</p>
+                    <p className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5] text-zinc-400">{spec.label}</p>
+                    <p className="text-[length:var(--text-body)] leading-[1.4] font-medium [overflow-wrap:anywhere] text-white">{spec.value}</p>
                   </>
                 ) : (
                   <div className="flex items-center gap-3">
-                    <svg className="size-4 shrink-0 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                    <svg className="size-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
-                    <p className="text-[length:var(--text-body)] leading-[1.4] font-medium [overflow-wrap:anywhere]">{spec.value}</p>
+                    <p className="text-[length:var(--text-body)] leading-[1.4] font-medium [overflow-wrap:anywhere] text-zinc-200">{spec.value}</p>
                   </div>
                 )}
               </li>
@@ -140,11 +204,11 @@ const TiltGlowCard = ({ item, index, kit, reduce }: { item: Plan; index: number;
               target={item.button.href.startsWith("http") ? "_blank" : undefined}
               rel={item.button.href.startsWith("http") ? "noopener noreferrer" : undefined}
               className={cn(
-                "w-full justify-between !px-[1.25rem] !py-[1rem] flex items-center transition-all duration-200",
-                item.highlighted ? "btn-primary" : "btn-secondary"
+                "chrome-btn w-full justify-between !px-[1.25rem] !py-[1rem] flex items-center transition-all duration-300 font-mono text-xs uppercase font-bold tracking-wider rounded-md",
+                item.highlighted ? "bg-white text-black hover:bg-zinc-200 border-white shadow-[0_0_20px_rgba(255,255,255,0.4)]" : "bg-zinc-900/80 text-white hover:bg-zinc-800"
               )}
             >
-              <p className="btn-label font-bold">{item.button.text}</p>
+              <span className="font-bold">{item.button.text}</span>
               <svg aria-hidden="true" viewBox="0 0 12 12" className="size-[0.75rem] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="M2.5 9.5l7-7M4 2.5h5.5V8" />
               </svg>
@@ -172,7 +236,7 @@ const PricingScopeColumns = ({
   return (
     <section
       aria-label={ariaLabel ?? title ?? "Pricing"}
-      className={cn("relative py-[var(--section-space)] text-foreground", className)}
+      className={cn("relative py-[var(--section-space)] text-foreground chrome-section-glow", className)}
     >
       <div className="kit-glass mx-auto flex w-[var(--container)] flex-col p-[1.375rem] lg:p-[clamp(2rem,3vw,3rem)]">
         <div className="flex items-center gap-[0.875rem]">
@@ -189,7 +253,7 @@ const PricingScopeColumns = ({
 
         <div className="mt-[1.75rem] lg:mt-[2.5rem]">
           <div className="flex min-w-0 flex-col gap-[1.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[3rem]">
-            <h2 className="max-w-[12em] text-balance text-[length:var(--text-h2)] [overflow-wrap:anywhere]">
+            <h2 className="chrome-heading max-w-[12em] text-balance text-[length:var(--text-h2)] font-extrabold [overflow-wrap:anywhere]">
               {words.map((word, i) => (
                 <Fragment key={i}>
                   <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">

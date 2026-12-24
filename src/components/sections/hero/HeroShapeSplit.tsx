@@ -101,7 +101,7 @@ const HeroShapeSplit = ({
               "relative z-10 flex flex-col",
               isCenter
                 ? "mx-auto items-center text-center max-w-4xl"
-                : "items-start lg:w-3/5 lg:pr-[var(--gap)]"
+                : "items-start md:w-3/5 md:pr-6 lg:w-3/5 lg:pr-[var(--gap)]"
             )}
           >
             <div className="flex items-center gap-[0.875rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">

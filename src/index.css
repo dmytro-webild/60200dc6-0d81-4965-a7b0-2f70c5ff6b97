@@ -126,6 +126,10 @@
     color: var(--accent-foreground);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     margin: 0;
     background-color: var(--background);
@@ -436,4 +440,144 @@
   .kit-ground::before {
     animation: none;
   }
+}
+
+/* CHROME & METALLIC AESTHETIC CLASSES */
+
+@keyframes chromeSweep {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes chromeBorderSpin {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.chrome-heading {
+  background: linear-gradient(
+    115deg,
+    #888888 0%,
+    #ffffff 22%,
+    #71717a 40%,
+    #ffffff 55%,
+    #e4e4e7 72%,
+    #8e8e93 86%,
+    #ffffff 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: chromeSweep 7s ease-in-out infinite;
+}
+
+.chrome-card {
+  position: relative;
+  background: rgba(10, 10, 12, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chrome-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.chrome-card:hover {
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow: 0 16px 40px -12px rgba(255, 255, 255, 0.08);
+}
+
+.chrome-btn {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(18, 18, 22, 0.7);
+  color: #ffffff;
+  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.chrome-btn:hover {
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(35, 35, 42, 0.9);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.16);
+}
+
+.chrome-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.chrome-btn:hover::after {
+  transform: translateX(100%);
+}
+
+.chrome-elite-card {
+  position: relative;
+  background: rgba(12, 12, 15, 0.9);
+  border-radius: var(--radius-card);
+}
+
+.chrome-elite-card::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(90deg, #ffffff, #555555, #ffffff, #888888, #ffffff);
+  background-size: 300% 300%;
+  animation: chromeBorderSpin 4s ease infinite;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.chrome-section-glow {
+  position: relative;
+}
+
+.chrome-section-glow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70vw;
+  height: 500px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle background grain */
+.bg-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
 }

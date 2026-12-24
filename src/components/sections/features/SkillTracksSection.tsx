@@ -114,7 +114,7 @@ function Header({
             {tag}
           </motion.p>
         )}
-        <h2 className="max-w-[14em] text-balance text-[length:var(--text-h2)] leading-none tracking-[-0.045em]">
+        <h2 className="chrome-heading max-w-[14em] text-balance text-[length:var(--text-h2)] leading-none tracking-[-0.045em] font-extrabold">
           {words.map((word, i) => (
             <Fragment key={i}>
               <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
@@ -169,7 +169,7 @@ function TrackCard({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: kit.slow, ease: kit.ease, delay: index * 0.06 }}
-        className="group relative kit-card flex size-full flex-col justify-between overflow-hidden border border-border/80 p-[clamp(1.5rem,2.5vw,2.5rem)] transition-colors duration-300 hover:border-foreground/30"
+        className="group relative chrome-card flex size-full flex-col justify-between overflow-hidden p-[clamp(1.5rem,2.5vw,2.5rem)] transition-all duration-300 hover:border-white/40"
       >
         {/* Top Header: Badge & Icon */}
         <div className="flex items-start justify-between gap-4 font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">

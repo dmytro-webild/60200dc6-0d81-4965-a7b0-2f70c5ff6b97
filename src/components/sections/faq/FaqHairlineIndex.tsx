@@ -62,7 +62,7 @@ const FaqHairlineIndex = ({
             whileInView="show"
             viewport={{ once: true }}
             transition={{ staggerChildren: 0.04, delayChildren: 0.15 }}
-            className="mt-4 font-[family-name:var(--font-heading)] text-lg sm:text-xl lg:text-2xl font-bold leading-snug tracking-tight uppercase text-foreground lg:mt-6 max-w-full break-words"
+            className="chrome-heading mt-4 font-[family-name:var(--font-heading)] text-lg sm:text-xl lg:text-2xl font-extrabold leading-snug tracking-tight uppercase lg:mt-6 max-w-full break-words"
           >
             {words.map((word, index) => (
               <div key={index} aria-hidden="true" className={cn("-mb-[0.15em] block overflow-hidden pb-[0.15em] align-top", index < words.length - 1 && "mb-1")}>

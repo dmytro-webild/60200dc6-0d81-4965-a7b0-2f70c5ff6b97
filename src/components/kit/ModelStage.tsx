@@ -43,8 +43,8 @@ type Finish = { color?: string; metalness?: number; roughness?: number };
 type Finishes = Record<string, Finish>;
 type Spot = { x: number; y: number; scale: number };
 export type ModelScroll = { rotate?: number; tilt?: number; scale?: number; x?: number };
-export type ModelFixed = Partial<Spot> & { sm?: Partial<Spot>; scroll?: ModelScroll };
-type Motion = { lg: Spot; sm: Spot; spin: number; float: number; pointer: number; scroll?: ModelScroll };
+export type ModelFixed = Partial<Spot> & { md?: Partial<Spot>; sm?: Partial<Spot>; scroll?: ModelScroll };
+type Motion = { lg: Spot; md: Spot; sm: Spot; spin: number; float: number; pointer: number; scroll?: ModelScroll };
 type ModelStageProps = {
   node?: string;
   size?: number;
@@ -83,6 +83,7 @@ const ENV = 1;
 const CALM = typeof window === "undefined" ? null : window.matchMedia("(prefers-reduced-motion: reduce)");
 const METAL =/metal|steel|chrome|silver|gold|alumin|brass|copper|titan/i;
 const FIXED_LG: Spot = { x: 0.72, y: 0.5, scale: 0.65 };
+const FIXED_MD: Spot = { x: 0.72, y: 0.5, scale: 0.48 };
 const FIXED_SM: Spot = { x: 0.5, y: 0.42, scale: 0.4 };
 
 const WATCH_DIR = "https://storage.googleapis.com/webild/default/models/watch/";
@@ -649,7 +650,7 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
     const fl = CALM?.matches ? 0 : tilt * (1 - F) * (root.visible ? 1 : 0);
     let scale: number;
     if (motion) {
-      const spot = vw < 1024 ? motion.sm : motion.lg;
+      const spot = vw < 768 ? motion.sm : vw < 1024 ? motion.md : motion.lg;
       const reach = spot.scale * Math.min(vw, vh) * pose.scale * restUpp;
       const drift = fl * motion.float;
       const lean = tilt * motion.pointer;
@@ -776,16 +777,17 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
     () => ({ keys: [], parts: [], smooth: typeof window === "undefined" ? 0 : window.scrollY, focus: 0, introStart: skipIntro ? -10 : null, px: 0, py: 0, tx: 0, ty: 0, vx: 0, vy: 0, spin: 0, size: 1, wide: 1, tall: 1, max: 1, found: null, hides: [], shown: 1, stage: null, view: "", ready }),
     [ready, skipIntro],
   );
-  const { sm: fixedSm, scroll, ...fixedLg } = fixed ?? {};
+  const { md: fixedMd, sm: fixedSm, scroll, ...fixedLg } = fixed ?? {};
   const motion: Motion | undefined = fixed && {
     lg: { ...FIXED_LG, ...fixedLg },
+    md: { ...FIXED_MD, ...fixedMd },
     sm: { ...FIXED_SM, ...fixedSm },
     spin: autoRotate,
     float,
     pointer,
     scroll,
   };
-  const idle: Motion = { lg: FIXED_LG, sm: FIXED_SM, spin: autoRotate, float, pointer };
+  const idle: Motion = { lg: FIXED_LG, md: FIXED_MD, sm: FIXED_SM, spin: autoRotate, float, pointer };
   const [tone, setTone] = useState<ShapeTone | null>(null);
   const webgl = canUseWebGL();
 
