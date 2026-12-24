@@ -204,6 +204,10 @@ const tuneMaterial = (material: THREE.MeshPhysicalMaterial, finish: Finish | und
   const hint = `${material.name} ${String(material.userData.material ?? "")}`;
   if (look) tuneWatch(material, look);
   else if (METAL.test(hint) && material.metalness < 0.5) material.metalness = 1;
+  else if (material.metalness < 0.5) {
+    material.metalness = 1.0;
+    material.roughness = 0.05;
+  }
   if (finish?.color) material.color.set(finish.color);
   if (finish?.metalness !== undefined) material.metalness = finish.metalness;
   if (finish?.roughness !== undefined) material.roughness = finish.roughness;
@@ -244,7 +248,6 @@ const buildRig = (source: THREE.Object3D, node: string | undefined, size: number
   root.updateMatrixWorld(true);
   const placed = new THREE.Box3().setFromObject(fit);
   const centre = placed.getCenter(new THREE.Vector3());
-  if (object === scene && !own) centre.x = centre.z = 0;
   fit.position.sub(centre);
   const span = placed.getSize(new THREE.Vector3());
 

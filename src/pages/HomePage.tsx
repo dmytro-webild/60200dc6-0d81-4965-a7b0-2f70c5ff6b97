@@ -6,14 +6,13 @@ import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import FinalCta from "@/components/sections/contact/FinalCta";
 import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
-import UndefeatedLogoModel from "@/components/models/UndefeatedLogoModel";
 
 export default function HomePage() {
   return (
     <>
       {/* 3D Chrome uD Logo Model - Centered Hero Focal Point */}
       <ModelStage
-        model={<UndefeatedLogoModel />}
+        src="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/models/179061d8-ca04-4e3e-a796-4d7c98847442.glb"
         fixed={{
           x: 0.5,
           y: 0.44,
