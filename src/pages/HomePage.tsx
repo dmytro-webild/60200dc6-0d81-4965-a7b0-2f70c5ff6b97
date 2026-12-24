@@ -15,37 +15,6 @@ export default function HomePage() {
       {/* Desktop Custom Chrome Cursor */}
       <CustomChromeCursor />
 
-      {/* 3D Chrome uD Logo Model - Hero Focal Point */}
-      <ModelStage
-        src="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/models/179061d8-ca04-4e3e-a796-4d7c98847442.glb"
-        fixed={{
-          x: 0.72,
-          y: 0.5,
-          scale: 0.65,
-          md: {
-            x: 0.78,
-            y: 0.48,
-            scale: 0.36,
-          },
-          sm: {
-            x: 0.5,
-            y: 0.42,
-            scale: 0.4,
-          },
-          scroll: {
-            rotate: 360,
-            tilt: 12,
-            scale: -0.15,
-            x: 0,
-          },
-        }}
-        autoRotate={3.5}
-        dpr={{
-          lg: 1.5,
-          sm: 1.25,
-        }}
-      />
-
       {/* Background grain noise overlay */}
       <div className="pointer-events-none fixed inset-0 z-[40] bg-grain-overlay opacity-30 mix-blend-overlay" />
 
@@ -57,8 +26,39 @@ export default function HomePage() {
         data-webild-section="HeroShapeSplit"
         data-webild-section-id="HeroShapeSplit-1"
         data-section="hero"
-        className="relative z-[45]"
+        className="relative z-[45] overflow-hidden"
       >
+        {/* 3D Chrome uD Logo Model - Hero Focal Point (Absolute & Scrolls with Hero) */}
+        <ModelStage
+          src="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/models/179061d8-ca04-4e3e-a796-4d7c98847442.glb"
+          fixed={{
+            x: 0.72,
+            y: 0.5,
+            scale: 0.65,
+            md: {
+              x: 0.78,
+              y: 0.48,
+              scale: 0.36,
+            },
+            sm: {
+              x: 0.5,
+              y: 0.42,
+              scale: 0.4,
+            },
+            scroll: {
+              rotate: 360,
+              tilt: 12,
+              scale: -0.15,
+              x: 0,
+            },
+          }}
+          autoRotate={3.5}
+          dpr={{
+            lg: 1.5,
+            sm: 1.25,
+          }}
+        />
+
         <HeroShapeSplit
           tag="JOIN THE UNDEFEATED COMMUNITY TODAY"
           title="STAY UNDEFEATED"
