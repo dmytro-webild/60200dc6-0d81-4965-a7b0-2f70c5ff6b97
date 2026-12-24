@@ -652,7 +652,8 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
       const lean = tilt * motion.pointer;
       if (!CALM?.matches && root.visible) store.spin += dt * motion.spin;
       const sc = motion.scroll;
-      const p = sc && !CALM?.matches ? clamp01(store.smooth / Math.max(1, store.max)) : 0;
+      const pRaw = sc && !CALM?.matches ? clamp01(store.smooth / Math.max(1, store.max)) : 0;
+      const p = ease(pRaw);
       const wave = Math.sin(p * Math.PI * 2);
       scale = (reach / size) * (1 + Math.sin(p * Math.PI * 3) * (sc?.scale ?? 0));
       root.position.set(
@@ -745,15 +746,15 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
 function Studio({ rim, light }: { rim?: string; light?: boolean }) {
   return (
     <Environment key={`${rim}${light ? "-light" : ""}`} resolution={512} frames={1}>
-      <color attach="background" args={light ? [0.4, 0.4, 0.42] : rim ? [0.05, 0.05, 0.055] : [0.16, 0.16, 0.17]} />
-      <Lightformer form="rect" intensity={2.4} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[8, 3, 1]} />
-      <Lightformer form="rect" intensity={2.6} position={[-6, 0.5, 1]} rotation-y={Math.PI / 2} scale={[1.5, 9, 1]} />
-      <Lightformer form="rect" intensity={2.6} position={[6, 0.5, 1]} rotation-y={-Math.PI / 2} scale={[1.5, 9, 1]} />
-      <Lightformer form="rect" intensity={1.2} position={[0, 2.5, 8]} scale={[9, 1.2, 1]} />
-      <Lightformer form="rect" intensity={0.8} position={[0, -2.5, 8]} scale={[9, 0.6, 1]} />
-      <Lightformer form="rect" intensity={2.4} position={[-3, 2, -6]} scale={[2, 7, 1]} />
-      <Lightformer form="rect" intensity={1.8} position={[4, -1, -6]} scale={[2, 5, 1]} />
-      <Lightformer form="rect" color="rgb(26, 26, 26)" intensity={1} position={[0, -6, 0]} rotation-x={-Math.PI / 2} scale={[12, 6, 1]} />
+      <color attach="background" args={light ? [0.4, 0.4, 0.42] : [0, 0, 0]} />
+      <Lightformer form="rect" intensity={3.5} position={[0, 7, 0]} rotation-x={Math.PI / 2} scale={[10, 4, 1]} color="#ffffff" />
+      <Lightformer form="rect" intensity={4.0} position={[-6, 1, 3]} rotation-y={Math.PI / 2} scale={[2, 10, 1]} color="#ffffff" />
+      <Lightformer form="rect" intensity={4.0} position={[6, 1, 3]} rotation-y={-Math.PI / 2} scale={[2, 10, 1]} color="#ffffff" />
+      <Lightformer form="rect" intensity={2.0} position={[0, 3, 8]} scale={[10, 2, 1]} color="#ffffff" />
+      <Lightformer form="rect" intensity={1.5} position={[0, -3, 8]} scale={[10, 1, 1]} color="#ffffff" />
+      <Lightformer form="rect" intensity={6.0} position={[-5, 5, -6]} scale={[3, 8, 1]} color="#ffffff" />
+      <Lightformer form="rect" intensity={5.0} position={[5, 3, -6]} scale={[3, 8, 1]} color="#ffffff" />
+      <Lightformer form="rect" color="#000000" intensity={1} position={[0, -6, 0]} rotation-x={-Math.PI / 2} scale={[14, 8, 1]} />
     </Environment>
   );
 }
@@ -761,7 +762,7 @@ function Studio({ rim, light }: { rim?: string; light?: boolean }) {
 const NO_FINISHES: Finishes = {};
 const NO_HIDE: string[] = [];
 
-export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26, finishes, hide, shape, fixed, autoRotate = 9, float = 1, pointer = 1, dpr, scale = 1, skipIntro = false }: ModelStageProps) {
+export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26, finishes, hide, shape, fixed, autoRotate = 5.5, float = 1, pointer = 1, dpr, scale = 1, skipIntro = false }: ModelStageProps) {
   const [dprRange] = useState<[number, number]>(() => [1, dpr ? (typeof window !== "undefined" && window.innerWidth < 880 ? dpr.sm : dpr.lg) : 1.5]);
   const watch = src === MODEL_URL;
   node ??= watch ? "theWatch" : undefined;

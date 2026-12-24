@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import { finishes, useParts } from "@/components/kit/codeModel";
+import { MeshReflectorMaterial } from "@react-three/drei";
+import { useParts } from "@/components/kit/codeModel";
 import genrefData from "@/genref-1.json";
 
 const createGeometries = () => {
@@ -26,12 +27,13 @@ const createGeometries = () => {
     }
 
     const geom = new THREE.ExtrudeGeometry(shape, {
-      depth: 0.25,
+      depth: 0.28,
       bevelEnabled: true,
-      bevelThickness: 0.03,
-      bevelSize: 0.02,
-      bevelSegments: 4,
-      curveSegments: 32,
+      bevelThickness: 0.045,
+      bevelSize: 0.035,
+      bevelOffset: 0,
+      bevelSegments: 16,
+      curveSegments: 64,
     });
     geom.center();
     geom.computeVertexNormals();
@@ -42,7 +44,23 @@ const createGeometries = () => {
 };
 
 export default function UndefeatedLogoModel() {
-  const f = useParts(() => finishes("#d0d4dc"), []);
+  const material = useParts(
+    () => ({
+      chrome: new THREE.MeshPhysicalMaterial({
+        name: "chrome-polished",
+        color: new THREE.Color("#f4f7fa"),
+        metalness: 1.0,
+        roughness: 0.03,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.02,
+        reflectivity: 1.0,
+        ior: 2.5,
+        envMapIntensity: 4.5,
+      }),
+    }),
+    [],
+  );
+
   const geometries = useParts(() => {
     const list = createGeometries();
     const mapObj: Record<string, THREE.BufferGeometry> = {};
@@ -53,10 +71,38 @@ export default function UndefeatedLogoModel() {
   }, []);
 
   return (
-    <group name="undefeated-logo">
-      {Object.values(geometries).map((geom, idx) => (
-        <mesh key={idx} geometry={geom} material={f.chrome} />
-      ))}
+    <group name="undefeated-logo-container">
+      {/* Lights for soft key light & subtle glowing rim edges */}
+      <ambientLight intensity={0.4} />
+      <directionalLight position={[4, 5, 6]} intensity={3.0} color="#ffffff" />
+      <directionalLight position={[-6, 6, -6]} intensity={5.5} color="#ffffff" />
+      <directionalLight position={[6, -4, -6]} intensity={4.0} color="#ffffff" />
+      <directionalLight position={[0, 8, -5]} intensity={4.5} color="#ffffff" />
+
+      {/* Main 3D uD Logo Model */}
+      <group name="undefeated-logo">
+        {Object.values(geometries).map((geom, idx) => (
+          <mesh key={idx} geometry={geom} material={material.chrome} castShadow receiveShadow />
+        ))}
+      </group>
+
+      {/* Faint floor reflection plane on pure black background */}
+      <mesh position={[0, -2.4, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[30, 30]} />
+        <MeshReflectorMaterial
+          blur={[400, 100]}
+          resolution={512}
+          mirror={0.4}
+          mixBlur={0.85}
+          mixStrength={1.8}
+          roughness={0.4}
+          depthScale={1.2}
+          minDepthThreshold={0.4}
+          maxDepthThreshold={1.4}
+          color="#000000"
+          metalness={0.9}
+        />
+      </mesh>
     </group>
   );
 }
