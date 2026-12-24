@@ -170,7 +170,97 @@ export default function TermsPage() {
                   </a>
                   ). Cancellation stops future charges; your access continues until the end of the period you already paid for.
                 </p>
+                <p className="text-[length:var(--text-body)]">
+                  Payment plans are a commitment to pay the full price. If a payment fails, we may pause or remove access until it&apos;s paid.
+                </p>
+                <p className="text-[length:var(--text-body)]">
+                  We may change prices at any time. Price changes don&apos;t affect a purchase you&apos;ve already completed.
+                </p>
+                <p className="text-[length:var(--text-body)]">
+                  Refunds are covered by our{" "}
+                  <Link to="/refunds" className="text-foreground underline underline-offset-4 hover:text-accent transition-colors">
+                    Refund Policy
+                  </Link>
+                  . If you file a chargeback or payment dispute instead of contacting us first, we may suspend your access while it&apos;s reviewed, and we&apos;ll provide our records (such as purchase details, access logs and call attendance) to the payment provider.
+                </p>
               </div>
+            </section>
+
+            <section className="space-y-3 pt-6 border-t border-foreground/10">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">06</span>
+                <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] uppercase text-foreground tracking-tight">
+                  6. Coaching and calls
+                </h2>
+              </div>
+              <p className="text-[length:var(--text-body)] pl-0 sm:pl-7">
+                Coaching includes the calls, feedback and resources described on the product page at the time you buy. Calls are scheduled through our booking calendar and held online (such as Google Meet). Please show up on time. If you miss a scheduled call without at least 24 hours&apos; notice, we may count it as used. Coaches are there to teach and guide you; you make your own decisions and do the work. We may update coaching formats, schedules and coaches as the program grows.
+              </p>
+            </section>
+
+            <section className="space-y-3 pt-6 border-t border-foreground/10">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">07</span>
+                <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] uppercase text-foreground tracking-tight">
+                  7. Community rules
+                </h2>
+              </div>
+              <div className="space-y-3 pl-0 sm:pl-7">
+                <p className="text-[length:var(--text-body)]">
+                  You agree not to: harass, threaten, bully or discriminate against anyone; spam, self-promote, advertise or DM members to sell them anything without permission; post fake results, edited screenshots or misleading claims; run or promote pump groups, scams, paid signal groups or &quot;guaranteed&quot; offers; post anything illegal, sexual, violent or that infringes someone else&apos;s rights; impersonate staff or other members; or try to hack, scrape, overload or disrupt the Services or our bots.
+                </p>
+                <p className="text-[length:var(--text-body)]">
+                  We may remove content and warn, mute, suspend or ban anyone who breaks these rules or harms the community, at our discretion. If you&apos;re removed for breaking the rules, you won&apos;t get a refund.
+                </p>
+              </div>
+            </section>
+
+            <section className="space-y-3 pt-6 border-t border-foreground/10">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">08</span>
+                <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] uppercase text-foreground tracking-tight">
+                  8. Your content
+                </h2>
+              </div>
+              <p className="text-[length:var(--text-body)] pl-0 sm:pl-7">
+                You keep ownership of what you post. By posting it in our communities (for example, wins, testimonials or questions), you give us a free, worldwide, non-exclusive license to use, display and share it in connection with the Services and our marketing. We&apos;ll ask before using your name or face in paid ads. You&apos;re responsible for making sure you have the right to post what you share.
+              </p>
+            </section>
+
+            <section className="space-y-3 pt-6 border-t border-foreground/10">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">09</span>
+                <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] uppercase text-foreground tracking-tight">
+                  9. Our content
+                </h2>
+              </div>
+              <p className="text-[length:var(--text-body)] pl-0 sm:pl-7">
+                All of our content, including guides, videos, recordings, templates, signals, graphics, logos and the Undefeated name, belongs to us or our licensors and is protected by copyright and trademark law. Your purchase gives you a personal, non-transferable license to use it for your own learning. You may not copy, resell, record, redistribute, publicly post or create competing products from it.
+              </p>
+            </section>
+
+            <section className="space-y-3 pt-6 border-t border-foreground/10">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">10</span>
+                <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] uppercase text-foreground tracking-tight">
+                  10. Third-party services
+                </h2>
+              </div>
+              <p className="text-[length:var(--text-body)] pl-0 sm:pl-7">
+                The Services rely on platforms we don&apos;t control, such as Discord, Whop, GoHighLevel, Stripe, Google and market data providers. We&apos;re not responsible for their outages, changes or practices. Trade alerts and market news use third-party data that may be delayed, incomplete or wrong.
+              </p>
+            </section>
+
+            <section className="space-y-3 pt-6 border-t border-foreground/10">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">11</span>
+                <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] uppercase text-foreground tracking-tight">
+                  11. Disclaimer of warranties
+                </h2>
+              </div>
+              <p className="text-[length:var(--text-body)] pl-0 sm:pl-7">
+                The Services are provided &quot;as is&quot; and &quot;as available.&quot;
+              </p>
             </section>
           </motion.div>
         </div>
