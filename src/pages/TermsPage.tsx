@@ -258,8 +258,99 @@ export default function TermsPage() {
                   11. Disclaimer of warranties
                 </h2>
               </div>
+              <div className="space-y-3 pl-0 sm:pl-7">
+                <p className="text-[length:var(--text-body)]">
+                  The Services are provided &quot;as is&quot; and &quot;as available.&quot;
+                </p>
+                <p className="text-[length:var(--text-body)]">
+                  To the fullest extent the law allows, we disclaim all warranties, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement. We don&apos;t promise that the Services will be uninterrupted, error-free or meet your expectations.
+                </p>
+              </div>
+            </section>
+
+            <section className="space-y-3 pt-6 border-t border-foreground/10">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">12</span>
+                <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] uppercase text-foreground tracking-tight">
+                  12. Limitation of liability
+                </h2>
+              </div>
               <p className="text-[length:var(--text-body)] pl-0 sm:pl-7">
-                The Services are provided &quot;as is&quot; and &quot;as available.&quot;
+                To the fullest extent the law allows, Undefeated and its owners, coaches, team members and partners will not be liable for any indirect, incidental, special, consequential or punitive damages, or for any lost profits, trading losses, lost revenue or lost data, arising from or related to the Services. Our total liability for any claim related to the Services is limited to the amount you paid us in the 12 months before the claim. Some places don&apos;t allow these limits, so some of them may not apply to you.
+              </p>
+            </section>
+
+            <section className="space-y-3 pt-6 border-t border-foreground/10">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">13</span>
+                <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] uppercase text-foreground tracking-tight">
+                  13. Indemnity
+                </h2>
+              </div>
+              <p className="text-[length:var(--text-body)] pl-0 sm:pl-7">
+                You agree to defend and hold Undefeated harmless from any claims, losses and costs (including reasonable attorneys&apos; fees) that come from your use of the Services, your content, or your breaking these Terms or the law.
+              </p>
+            </section>
+
+            <section className="space-y-3 pt-6 border-t border-foreground/10">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">14</span>
+                <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] uppercase text-foreground tracking-tight">
+                  14. Ending your access
+                </h2>
+              </div>
+              <p className="text-[length:var(--text-body)] pl-0 sm:pl-7">
+                You can stop using the Services at any time. We may suspend or end your access if you break these Terms, misuse the Services or put others at risk. Sections that by their nature should survive (such as payments owed, content ownership, disclaimers, limits of liability and disputes) continue after your access ends.
+              </p>
+            </section>
+
+            <section className="space-y-3 pt-6 border-t border-foreground/10">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">15</span>
+                <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] uppercase text-foreground tracking-tight">
+                  15. Disputes and governing law
+                </h2>
+              </div>
+              <p className="text-[length:var(--text-body)] pl-0 sm:pl-7">
+                If you have a problem, email us first at{" "}
+                <a
+                  href="mailto:caleb@theundefeated.co"
+                  className="text-foreground underline underline-offset-4 hover:text-accent transition-colors font-medium"
+                >
+                  caleb@theundefeated.co
+                </a>{" "}
+                so we can try to fix it. These Terms are governed by the laws of the State of Ohio, without regard to its conflict-of-law rules. Any dispute that can&apos;t be settled informally will be handled in the state or federal courts located in Lucas County, Ohio, and you agree to those courts&apos; jurisdiction. You may also bring an individual claim in small claims court if it qualifies.
+              </p>
+            </section>
+
+            <section className="space-y-3 pt-6 border-t border-foreground/10">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">16</span>
+                <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] uppercase text-foreground tracking-tight">
+                  16. Changes
+                </h2>
+              </div>
+              <p className="text-[length:var(--text-body)] pl-0 sm:pl-7">
+                We may update these Terms from time to time. We&apos;ll change the effective date at the top, and for big changes we&apos;ll let members know in Discord or by email. Using the Services after an update means you accept the new Terms.
+              </p>
+            </section>
+
+            <section className="space-y-3 pt-6 border-t border-foreground/10">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">17</span>
+                <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] uppercase text-foreground tracking-tight">
+                  17. Contact
+                </h2>
+              </div>
+              <p className="text-[length:var(--text-body)] pl-0 sm:pl-7">
+                Questions about these Terms? Email{" "}
+                <a
+                  href="mailto:caleb@theundefeated.co"
+                  className="text-foreground underline underline-offset-4 hover:text-accent transition-colors font-medium"
+                >
+                  caleb@theundefeated.co
+                </a>
+                .
               </p>
             </section>
           </motion.div>
