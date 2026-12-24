@@ -1,13 +1,14 @@
 import HeroShapeSplit from "@/components/sections/hero/HeroShapeSplit";
-import GalleryWordPanels from "@/components/sections/gallery/GalleryWordPanels";
+import WhatIsUgc from "@/components/sections/features/WhatIsUgc";
 import ProcessBentoPanels from "@/components/sections/features/ProcessBentoPanels";
+import WhatsInside from "@/components/sections/features/WhatsInside";
 import PricingScopeColumns from "@/components/sections/pricing/PricingScopeColumns";
-import TestimonialPortraitQuote from "@/components/sections/testimonial/TestimonialPortraitQuote";
 import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
-import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
+import FinalCta from "@/components/sections/contact/FinalCta";
 import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 import UndefeatedLogoModel from "@/components/models/UndefeatedLogoModel";
+import { Users, Smartphone, Megaphone, PlayCircle, Video, LayoutGrid, MessageSquareCheck, MessageCircle } from "lucide-react";
 
 export default function HomePage() {
   return (
@@ -36,86 +37,122 @@ export default function HomePage() {
         brand="UNDEFEATED"
       />
 
+      {/* 1. HERO */}
       <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
         <HeroShapeSplit
-          tag="MONEY + MINDSET"
-          title="STAY UNDEFEATED"
-          description="Learn to make money online, connect with members, and build an undefeated mindset."
+          tag="UGC UNIVERSITY BY UNDEFEATED"
+          title="GET PAID BY BRANDS. ZERO FOLLOWERS NEEDED."
+          description="Learn to film UGC that brands pay for, using just your phone."
           primaryButton={{
-            text: "JOIN DISCORD, FREE",
-            href: "https://discord.gg/WxWZ4ugJj"
+            text: "SEE THE PROGRAMS",
+            href: "#pricing"
           }}
           secondaryButton={{
-            text: "EXPLORE UGC",
-            href: "#process"
+            text: "JOIN THE DISCORD, FREE",
+            href: "https://discord.gg/WxWZ4ugJj"
           }}
           scrollLabel="SCROLL TO DISCOVER"
           introDelay={0}
         />
       </div>
 
-      <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="relative z-[45]" data-scene>
-        <GalleryWordPanels
-          label="COMMUNITY TRACKS"
-          title="Master high-income digital skill sets."
+      {/* 2. WHAT IS UGC */}
+      <div id="what-is-ugc" data-webild-section="WhatIsUgc" data-webild-section-id="WhatIsUgc-1" data-section="what-is-ugc" className="relative z-[45]">
+        <WhatIsUgc
+          tag="02 / THE FOUNDATION"
+          title="WHAT IS UGC"
+          description="User-Generated Content is short-form video that brands pay creators to film, then run as paid advertising."
           items={[
             {
-              title: "UGC",
-              category: "Brand Deals",
-              description: "Create high-converting video content for brands without needing any existing followers.",
-              imageSrc: "https://img.b2bpic.net/free-photo/female-yoga-teacher-practicing-outdoors_23-2148935449.jpg",
-              imageAlt: "Female yoga teacher practicing outdoors"
+              title: "Brands pay for content, not followers",
+              subtitle: "ZERO AUDIENCE REQUIRED",
+              description: "Brands don't buy your social reach—they buy high-converting video assets to run on their official ad accounts.",
+              icon: Users
             },
             {
-              title: "TRADING",
-              category: "Market Skills",
-              description: "Build market discipline and execution strategies for daily digital cash flow.",
-              imageSrc: "https://img.b2bpic.net/free-photo/urban-apartment-with-minimalist-home-office-wooden-furniture_482257-120933.jpg",
-              imageAlt: "Urban apartment with a minimalist home office and wooden furniture"
+              title: "You film on your phone",
+              subtitle: "NO GEAR NEEDED",
+              description: "No expensive camera gear or studios required. Modern smartphones produce high-performing organic ad visuals.",
+              icon: Smartphone
             },
             {
-              title: "COMMERCE",
-              category: "Digital Stores",
-              description: "Launch targeted e-commerce store systems aimed at high-converting buyer niches.",
-              imageSrc: "https://img.b2bpic.net/free-photo/gray-concrete-building-with-lights_250224-75.jpg",
-              imageAlt: "Gray concrete building with lights"
-            },
-            {
-              title: "MINDSET",
-              category: "Elite Focus",
-              description: "Develop unshakeable discipline and daily habits to stay competitive and undefeated.",
-              imageSrc: "https://img.b2bpic.net/free-photo/front-view-desk-concept-wooden-table_23-2148459718.jpg",
-              imageAlt: "Front view of desk concept on wooden table"
+              title: "Brands run your videos as ads",
+              subtitle: "HIGH-DEMAND MARKET",
+              description: "E-commerce brands spend thousands daily testing new ad hooks and pay creators monthly retainers for fresh content.",
+              icon: Megaphone
             }
           ]}
         />
       </div>
 
-      <div id="process" data-webild-section="ProcessBentoPanels" data-webild-section-id="ProcessBentoPanels-1" data-section="process" className="relative z-[45]">
+      {/* 3. THE UGC METHOD */}
+      <div id="method" data-webild-section="ProcessBentoPanels" data-webild-section-id="ProcessBentoPanels-1" data-section="method" className="relative z-[45]">
         <ProcessBentoPanels
-          tag="01 / UGC METHOD"
-          title="GET PAID BY BRANDS"
-          description="Zero followers needed. Learn the exact framework for brand deals."
+          tag="03 / THE UGC METHOD"
+          title="THE UGC METHOD"
+          description="The exact 3-step framework for landing consistent brand deals."
           items={[
             {
-              title: "Position",
+              title: "01 Position",
               description: "Pick a high-value niche brands already spend on."
             },
             {
-              title: "Produce",
-              description: "Recreate proven formats that land deals at volume."
+              title: "02 Produce",
+              description: "Recreate proven formats that land deals, post at volume."
             },
             {
-              title: "Pitch",
-              description: "Go straight to brands with converting templates."
+              title: "03 Pitch",
+              description: "Go straight to brands and close."
             }
           ]}
         />
       </div>
 
+      {/* 4. WHAT'S INSIDE */}
+      <div id="inside" data-webild-section="WhatsInside" data-webild-section-id="WhatsInside-1" data-section="inside" className="relative z-[45]">
+        <WhatsInside
+          tag="04 / PROGRAM ARCHITECTURE"
+          title="WHAT'S INSIDE"
+          description="Classroom video modules, live group calls, campaign board, accountability, and private Discord community."
+          items={[
+            {
+              title: "Classroom video modules",
+              category: "CURRICULUM",
+              description: "Step-by-step video lessons detailing positioning, filming techniques, high-converting ad hooks, and contract scripts.",
+              icon: PlayCircle
+            },
+            {
+              title: "Live group calls",
+              category: "COACHING",
+              description: "Weekly interactive group strategy sessions, Q&As, and live script breakdowns with Caleb and top creators.",
+              icon: Video
+            },
+            {
+              title: "Campaign board",
+              category: "DEAL PIPELINE",
+              description: "Access open, active brand campaigns directly seeking UGC creators ready to film and get paid immediately.",
+              icon: LayoutGrid
+            },
+            {
+              title: "Accountability + feedback",
+              category: "SUPPORT",
+              description: "Dedicated channels to get direct feedback on your video hooks, angles, and brand pitch decks before sending to clients.",
+              icon: MessageSquareCheck
+            },
+            {
+              title: "Private Discord community",
+              category: "NETWORK",
+              description: "24/7 access to an undefeated network of creators, sharing brand leads, winning pitch templates, and daily motivation.",
+              icon: MessageCircle
+            }
+          ]}
+        />
+      </div>
+
+      {/* 5. PRICING */}
       <div id="pricing" data-webild-section="PricingScopeColumns" data-webild-section-id="PricingScopeColumns-1" data-section="pricing" className="relative z-[45]">
         <PricingScopeColumns
-          tag="MEMBERSHIP TIERS"
+          tag="05 / MEMBERSHIP TIERS"
           title="INVEST IN YOUR MINDSET"
           description="Select the program tier that fits your goals, from core UGC training to elite private coaching."
           items={[
@@ -181,40 +218,11 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="testimonial" data-webild-section="TestimonialPortraitQuote" data-webild-section-id="TestimonialPortraitQuote-1" data-section="testimonial" className="relative z-[45]">
-        <TestimonialPortraitQuote
-          label="STUDENT WINS"
-          title="MEMBERS ALREADY DOING IT"
-          items={[
-            {
-              quote: "Landed my first paid brand deal within three weeks of joining UGC University. The pitching frameworks made all the difference.",
-              name: "Kevin Sullivan",
-              role: "UGC Creator",
-              imageSrc: "https://img.b2bpic.net/free-photo/photographer-looking-dslr-camera-check-image-studio-taking-pictures-with-photography-equipment-lighting-male-model-using-focus-lens-backstage-lights-tools-as-hobby_482257-48706.jpg",
-              imageAlt: "Photographer looking at dslr camera to check image in studio, taking pictures with photography equipment and lighting. Male model using focus lens, backstage lights and tools as hobby."
-            },
-            {
-              quote: "I started with zero followers and zero experience. Within a month I closed two brand retainers using the exact scripts provided.",
-              name: "Olivia Walsh",
-              role: "UGC Creator",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-woman-taking-selfie_23-2148020485.jpg",
-              imageAlt: "Modern woman taking a selfie"
-            },
-            {
-              quote: "The community call accountability and campaign board access helped me scale my monthly brand income consistently.",
-              name: "Daniel Foster",
-              role: "Community Member",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-businessman-with-his-bicycle-looking-away_23-2148176123.jpg",
-              imageAlt: "Portrait of a young businessman with his bicycle looking away"
-            }
-          ]}
-        />
-      </div>
-
+      {/* 6. FAQ */}
       <div id="faq" data-webild-section="FaqHairlineIndex" data-webild-section-id="FaqHairlineIndex-1" data-section="faq" className="relative z-[45]">
         <FaqHairlineIndex
           tag="06 / QUESTIONS"
-          title="STAY INFORMED"
+          title="FREQUENTLY ASKED"
           items={[
             {
               title: "Do I need followers?",
@@ -236,49 +244,16 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="contact" data-webild-section="ContactUnderlineForm" data-webild-section-id="ContactUnderlineForm-1" data-section="contact" className="relative z-[45]">
-        <ContactUnderlineForm
-          title="THE DISCORD IS OPEN"
-          fields={[
-            {
-              name: "name",
-              label: "Full Name",
-              placeholder: "Enter your full name",
-              required: true
-            },
-            {
-              name: "email",
-              label: "Email Address",
-              type: "email",
-              placeholder: "caleb@theundefeated.co",
-              required: true
-            },
-            {
-              name: "handle",
-              label: "Social Handle",
-              placeholder: "@yourhandle"
-            },
-            {
-              name: "message",
-              label: "Your Message",
-              type: "textarea",
-              placeholder: "Questions about UGC University or community",
-              required: true
-            }
-          ]}
-          servicesLabel="Interested In"
-          services={[
-            "Free Discord",
-            "Essentials Tier",
-            "Elite Coaching",
-            "Brand Deals"
-          ]}
+      {/* 7. FINAL CTA */}
+      <div id="final-cta" data-webild-section="FinalCta" data-webild-section-id="FinalCta-1" data-section="final-cta" className="relative z-[45]">
+        <FinalCta
+          tag="07 / JOIN UNDEFEATED"
+          title="STAY UNDEFEATED"
+          description="Join the community and start building your UGC income today."
           button={{
-            text: "Send Message"
+            text: "JOIN THE DISCORD, FREE",
+            href: "https://discord.gg/WxWZ4ugJj"
           }}
-          successText="Message sent successfully. We will reach out soon."
-          sendingText="Sending..."
-          errorText="Unable to send message. Please try again."
         />
       </div>
     </>

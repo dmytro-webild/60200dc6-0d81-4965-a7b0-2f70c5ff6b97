@@ -1,6 +1,5 @@
 import { Outlet } from "react-router-dom";
 import NavbarMenuPill from "@/components/navbars/NavbarMenuPill";
-import FooterWordmarkLanding from "@/components/sections/footer/FooterWordmarkLanding";
 
 export default function Layout() {
   return (
@@ -10,16 +9,16 @@ export default function Layout() {
           brand="UNDEFEATED"
           navItems={[
             {
-              name: "UGC University",
-              href: "#process"
+              name: "Method",
+              href: "#method"
+            },
+            {
+              name: "Inside",
+              href: "#inside"
             },
             {
               name: "Pricing",
               href: "#pricing"
-            },
-            {
-              name: "Results",
-              href: "#testimonial"
             },
             {
               name: "FAQ",
@@ -27,7 +26,7 @@ export default function Layout() {
             }
           ]}
           contact={{
-            text: "Join the Discord",
+            text: "Join Discord",
             href: "https://discord.gg/WxWZ4ugJj"
           }}
           logoSrc="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/uploaded-1798132429561-9zvugpr4.png"
@@ -36,32 +35,6 @@ export default function Layout() {
       <main className="flex-grow" data-button="default" data-card="filled" data-pattern="none">
         <Outlet />
       </main>
-      <footer data-webild-section="Footer" id="footer" data-section="footer" className="relative z-[45]">
-        <FooterWordmarkLanding
-          brand="UNDEFEATED"
-          links={[
-            {
-              text: "Terms",
-              href: "/terms.html"
-            },
-            {
-              text: "Privacy",
-              href: "/privacy.html"
-            },
-            {
-              text: "Refunds",
-              href: "/refunds.html"
-            },
-            {
-              text: "Disclaimer",
-              href: "/disclaimer.html"
-            }
-          ]}
-          tagline="For educational purposes only. Results are not guaranteed."
-          copyright="© 2026 UNDEFEATED"
-          logoSrc="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/uploaded-1798132429561-9zvugpr4.png"
-        />
-      </footer>
     </div>
   );
 }
