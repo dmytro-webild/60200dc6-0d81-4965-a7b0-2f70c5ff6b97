@@ -17,11 +17,11 @@ export default function HomePage() {
         fixed={{
           x: 0.5,
           y: 0.44,
-          scale: 2.2,
+          scale: 0.55,
           sm: {
             x: 0.5,
             y: 0.38,
-            scale: 1.75,
+            scale: 0.44,
           },
           scroll: {
             rotate: 360,
@@ -48,7 +48,7 @@ export default function HomePage() {
         className="relative z-[45]"
       >
         <HeroShapeSplit
-          tag="ONLINE MONEY + MINDSET COMMUNITY"
+          tag="JOIN THE UNDEFEATED COMMUNITY TODAY"
           title="STAY UNDEFEATED"
           description="A community for people making money online, every way it can be made. Learn from members already doing it, and build the mindset to stay in the game."
           primaryButton={{
@@ -183,7 +183,7 @@ export default function HomePage() {
       >
         <PricingScopeColumns
           tag="05 / UGC UNIVERSITY PRICING"
-          title="INVEST IN YOUR MINDSET"
+          title="INVEST IN YOURSELF"
           description="Select the program tier that fits your goals, from core UGC training to elite private coaching."
           items={[
             {
@@ -289,7 +289,7 @@ export default function HomePage() {
         <FinalCta
           tag="07 / JOIN UNDEFEATED"
           title="THE DISCORD IS OPEN"
-          description="Join the undefeated online money + mindset community today."
+          description="JOIN THE UNDEFEATED COMMUNITY TODAY"
           button={{
             text: "JOIN THE DISCORD, FREE",
             href: "https://discord.gg/WxWZ4ugJj",

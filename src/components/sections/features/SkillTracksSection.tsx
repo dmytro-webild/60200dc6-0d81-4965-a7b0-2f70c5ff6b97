@@ -10,7 +10,6 @@ import {
   TrendingUp,
   Target,
   Share2,
-  Sparkles,
   Brain,
   ArrowUpRight,
 } from "lucide-react";
@@ -69,24 +68,16 @@ const DEFAULT_TRACKS: TrackItem[] = [
     icon: Target,
   },
   {
-    title: "SOCIAL MEDIA",
+    title: "SOCIAL MEDIA & CONTENT",
     category: "TRACK 05",
-    subtitle: "AUDIENCE & DISTRIBUTION",
-    description: "Grow multi-platform personal brands, command algorithm feeds, and turn attention into leverage.",
-    tags: ["Algorithm Growth", "Monetization", "Personal Branding"],
+    subtitle: "AUDIENCE & MEDIA CREATION",
+    description: "Grow multi-platform personal brands, command algorithm feeds, and produce viral short-form clips and copy.",
+    tags: ["Algorithm Growth", "Personal Branding", "Video Editing", "Copywriting"],
     icon: Share2,
   },
   {
-    title: "CONTENT CREATION",
-    category: "TRACK 06",
-    subtitle: "MEDIA & COPYWRITING",
-    description: "Produce viral short-form clips, long-form video, high-converting scripts, and compelling ad copy.",
-    tags: ["Short-Form", "Video Editing", "Copywriting"],
-    icon: Sparkles,
-  },
-  {
     title: "MINDSET",
-    category: "TRACK 07",
+    category: "TRACK 06",
     subtitle: "DISCIPLINE & EXECUTION",
     description: "Develop ruthless consistency, mental fortitude, peak focus, and the habits required to stay in the game.",
     tags: ["Iron Discipline", "Peak Focus", "Wealth Psychology"],
@@ -195,7 +186,7 @@ function TrackCard({
           <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
             {item.subtitle}
           </p>
-          <h3 className="mt-2 text-balance text-[clamp(2rem,3.5vw,3.25rem)] font-bold leading-[1] tracking-[var(--heading-tracking)] text-foreground">
+          <h3 className="mt-2 text-balance text-[clamp(1.75rem,3.2vw,3rem)] font-bold leading-[1.05] tracking-[var(--heading-tracking)] text-foreground">
             {item.title}
           </h3>
           <p className="mt-4 text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">

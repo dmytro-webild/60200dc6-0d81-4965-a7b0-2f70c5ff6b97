@@ -85,11 +85,11 @@ const FaqHairlineIndex = ({
                   aria-expanded={isOpen}
                   aria-controls={`${id}-${index}`}
                   onClick={() => setOpen(isOpen ? null : index)}
-                  className="grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-[clamp(0.5rem,1.4vw,1.25rem)] py-[clamp(1.1rem,1.8vw,1.6rem)] text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/40 lg:grid-cols-[4rem_1fr_auto]"
+                  className="grid w-full grid-cols-[2rem_1fr_auto] sm:grid-cols-[2.5rem_1fr_auto] lg:grid-cols-[3.5rem_1fr_auto] items-start gap-x-4 py-6 lg:py-7 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                 >
-                  <p className="font-mono text-[length:var(--text-label)] leading-[1.5] text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
-                  <h3 className="min-w-0 text-balance text-[length:var(--text-h3)] leading-[1.1] tracking-[-0.03em] [overflow-wrap:anywhere]">{item.title}</h3>
-                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-[clamp(0.875rem,1.2vw,1.125rem)] shrink-0 self-center" fill="none" stroke="currentColor" strokeWidth="1">
+                  <p className="pt-0.5 font-mono text-[length:var(--text-label)] leading-snug text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
+                  <h3 className="min-w-0 text-balance text-[length:var(--text-h3)] leading-snug tracking-[-0.03em] [overflow-wrap:anywhere] pr-2">{item.title}</h3>
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-1 size-4 sm:size-5 shrink-0 self-start text-foreground/80" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <path d="M1 8h14" />
                     <path d="M8 1v14" className={cn("origin-center transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]", isOpen && "scale-y-0")} />
                   </svg>
@@ -98,27 +98,17 @@ const FaqHairlineIndex = ({
                   {isOpen && (
                     <motion.div
                       id={`${id}-${index}`}
-                      initial={reduce ? false : { height: 0 }}
-                      animate={{ height: "auto" }}
-                      exit={reduce ? undefined : { height: 0 }}
+                      initial={reduce ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={reduce ? undefined : { height: 0, opacity: 0 }}
                       transition={{ duration: base, ease }}
                       className="overflow-hidden"
                     >
-                      <motion.div
-                        initial={reduce ? false : { clipPath: "inset(0 0 100% 0)" }}
-                        animate={{ clipPath: "inset(0 0 0% 0)" }}
-                        transition={{ duration: base, ease }}
-                        className="pb-[clamp(1.1rem,1.8vw,1.6rem)] pl-[calc(2.5rem+clamp(0.5rem,1.4vw,1.25rem))] pr-[clamp(2rem,4vw,3rem)] lg:pl-[calc(4rem+clamp(0.5rem,1.4vw,1.25rem))]"
-                      >
-                        <motion.p
-                          initial={reduce ? false : { y: 16, opacity: 0 }}
-                          animate={{ y: 0, opacity: 1 }}
-                          transition={{ duration: base, ease, delay: 0.1 }}
-                          className="max-w-[34em] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground"
-                        >
+                      <div className="pt-2 pb-7 lg:pb-8 pl-[3rem] sm:pl-[3.5rem] lg:pl-[4.5rem] pr-4">
+                        <p className="max-w-2xl text-[length:var(--text-body)] leading-relaxed text-muted-foreground">
                           {item.description}
-                        </motion.p>
-                      </motion.div>
+                        </p>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
