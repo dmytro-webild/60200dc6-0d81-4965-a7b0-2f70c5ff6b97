@@ -750,7 +750,7 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
 function Studio({ rim, light }: { rim?: string; light?: boolean }) {
   return (
     <Environment key={`${rim}${light ? "-light" : ""}`} resolution={512} frames={1}>
-      <color attach="background" args={light ? [0.4, 0.4, 0.42] : [0, 0, 0]} />
+      <color attach="background" args={light ? [0.4, 0.4, 0.4] : [0, 0, 0]} />
       <Lightformer form="rect" intensity={3.5} position={[0, 7, 0]} rotation-x={Math.PI / 2} scale={[10, 4, 1]} color="#ffffff" />
       <Lightformer form="rect" intensity={4.0} position={[-6, 1, 3]} rotation-y={Math.PI / 2} scale={[2, 10, 1]} color="#ffffff" />
       <Lightformer form="rect" intensity={4.0} position={[6, 1, 3]} rotation-y={-Math.PI / 2} scale={[2, 10, 1]} color="#ffffff" />
@@ -816,7 +816,7 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
       }}
       data-model-stage
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-40 h-lvh"
+      className="pointer-events-none absolute inset-x-0 top-0 z-40 h-lvh"
     >
       {webgl && (
         <ModelErrorBoundary fallback={null} onError={() => ready()}>
