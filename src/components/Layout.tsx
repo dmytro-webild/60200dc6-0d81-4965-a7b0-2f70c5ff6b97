@@ -30,7 +30,7 @@ export default function Layout() {
             text: "Join the Discord",
             href: "https://discord.gg/WxWZ4ugJj"
           }}
-          logoSrc="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/site/f3f66624-e6f6-4fdb-a0f0-c841f34fd08a.png"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/uploaded-1798132429561-9zvugpr4.png"
         />
       </header>
       <main className="flex-grow" data-button="default" data-card="filled" data-pattern="none">
@@ -59,7 +59,7 @@ export default function Layout() {
           ]}
           tagline="For educational purposes only. Results are not guaranteed."
           copyright="© 2026 UNDEFEATED"
-          logoSrc="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/site/f3f66624-e6f6-4fdb-a0f0-c841f34fd08a.png"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/uploaded-1798132429561-9zvugpr4.png"
         />
       </footer>
     </div>

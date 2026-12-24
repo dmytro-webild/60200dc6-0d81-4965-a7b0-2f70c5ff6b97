@@ -58,7 +58,7 @@ const NavbarMenuPill = ({
       >
         <a href="#" className="flex min-w-0 items-center gap-[0.375rem]">
           {logoSrc ? (
-            <img src={logoSrc} alt="" loading="eager" decoding="async" className="size-[1.125rem] object-contain" />
+            <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-6 w-auto object-contain" />
           ) : (
             <svg aria-hidden="true" viewBox="0 0 18 18" className="size-[1.125rem] shrink-0 fill-current">
               <path d="M0 9a9 9 0 0 1 9-9v5.5A3.5 3.5 0 0 0 5.5 9Z" />

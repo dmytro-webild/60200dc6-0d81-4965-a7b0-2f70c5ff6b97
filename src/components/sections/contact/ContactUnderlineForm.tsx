@@ -147,6 +147,33 @@ const ContactUnderlineForm = ({
               </motion.div>
             )}
           </motion.form>
+
+          <motion.div
+            initial={live ? { opacity: 0, y: 24 } : false}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: slow * 0.6, ease, delay: 0.2 }}
+            className="flex flex-col justify-between gap-[2rem] border-t lg:border-t-0 lg:border-l border-border pt-[2rem] lg:pt-0 lg:pl-[2.5rem] lg:col-span-4"
+          >
+            <div className="flex flex-col gap-[1rem]">
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">Free Access</p>
+              <h3 className="text-[length:var(--text-h3)] font-bold">JOIN THE DISCORD</h3>
+              <p className="text-[length:var(--text-body)] text-muted-foreground leading-[1.5]">
+                Connect with digital creators, learn UGC methods, and network with members making money online.
+              </p>
+            </div>
+            <a
+              href="https://discord.gg/WxWZ4ugJj"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary w-full justify-between inline-flex items-center"
+            >
+              <span className="btn-label font-bold">JOIN DISCORD, FREE</span>
+              <svg aria-hidden="true" viewBox="0 0 12 12" className="size-[0.75rem] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M2.5 9.5l7-7M4 2.5h5.5V8" />
+              </svg>
+            </a>
+          </motion.div>
         </div>
       </div>
     </section>
