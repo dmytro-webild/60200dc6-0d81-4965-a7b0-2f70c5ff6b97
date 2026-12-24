@@ -85,6 +85,43 @@ export default function DisclaimerPage() {
               <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] text-foreground tracking-tight">
                 Funded accounts and evaluations
               </h2>
+              <p className="text-[length:var(--text-body)]">
+                Passing a prop firm evaluation or receiving payouts depends on the firm&apos;s rules, your trading and market conditions. We&apos;re not affiliated with any prop firm unless we say so, and we don&apos;t guarantee you&apos;ll pass an evaluation or get paid.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] text-foreground tracking-tight">
+                No professional relationship
+              </h2>
+              <p className="text-[length:var(--text-body)]">
+                Using our Services doesn&apos;t create a financial advisor, fiduciary, attorney, accountant or other professional relationship between you and Undefeated or anyone on our team.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] text-foreground tracking-tight">
+                Affiliate links
+              </h2>
+              <p className="text-[length:var(--text-body)]">
+                We may earn a commission if you buy through some links or codes we share (for example, tools, platforms or prop firms). This doesn&apos;t cost you extra. We only share things we&apos;d use ourselves, but you should always do your own research.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="text-[length:var(--text-h3)] font-bold font-[family-name:var(--font-heading)] text-foreground tracking-tight">
+                Contact
+              </h2>
+              <p className="text-[length:var(--text-body)]">
+                Questions? Email{" "}
+                <a
+                  href="mailto:caleb@theundefeated.co"
+                  className="text-foreground underline hover:text-muted-foreground transition-colors"
+                >
+                  caleb@theundefeated.co
+                </a>
+                .
+              </p>
             </section>
           </div>
         </div>
