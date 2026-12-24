@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -30,10 +31,10 @@ export default function FinalCta({
   brand = "UNDEFEATED",
   logoSrc = "https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/uploaded-1798132429561-9zvugpr4.png",
   links = [
-    { text: "Terms", href: "/terms.html" },
-    { text: "Privacy", href: "/privacy.html" },
-    { text: "Refunds", href: "/refunds.html" },
-    { text: "Disclaimer", href: "/disclaimer.html" },
+    { text: "Terms", href: "/terms" },
+    { text: "Privacy", href: "/privacy" },
+    { text: "Refunds", href: "/refunds" },
+    { text: "Disclaimer", href: "/disclaimer" },
   ],
   disclaimer = "For educational purposes only. Results are not guaranteed.",
   copyright = "(c) 2026 Undefeated",
@@ -117,22 +118,33 @@ export default function FinalCta({
         <div className="mt-[clamp(3rem,5vw,5rem)] w-full border-t border-border/80 pt-[2rem] text-left">
           <div className="flex flex-col gap-[1.5rem] md:flex-row md:items-center md:justify-between">
             <div>
-              {logoSrc ? (
-                <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-8 w-auto object-contain" />
-              ) : (
-                <span className="font-[family-name:var(--font-heading)] font-bold tracking-wider text-foreground">{brand}</span>
-              )}
+              <Link to="/">
+                {logoSrc ? (
+                  <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-8 w-auto object-contain" />
+                ) : (
+                  <span className="font-[family-name:var(--font-heading)] font-bold tracking-wider text-foreground">{brand}</span>
+                )}
+              </Link>
             </div>
 
             {links && links.length > 0 && (
               <ul className="flex flex-wrap gap-x-6 gap-y-2 font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase text-muted-foreground">
-                {links.map((link, index) => (
-                  <li key={index}>
-                    <a href={link.href} className="hover:text-foreground transition-colors duration-200">
-                      {link.text}
-                    </a>
-                  </li>
-                ))}
+                {links.map((link, index) => {
+                  const isInternal = link.href.startsWith("/");
+                  return (
+                    <li key={index}>
+                      {isInternal ? (
+                        <Link to={link.href} className="hover:text-foreground transition-colors duration-200">
+                          {link.text}
+                        </Link>
+                      ) : (
+                        <a href={link.href} className="hover:text-foreground transition-colors duration-200">
+                          {link.text}
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </div>

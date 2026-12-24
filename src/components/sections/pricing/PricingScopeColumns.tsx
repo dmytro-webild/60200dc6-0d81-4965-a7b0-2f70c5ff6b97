@@ -158,7 +158,7 @@ const TiltGlowCard = ({ item, index, kit, reduce }: { item: Plan; index: number;
 
 const PricingScopeColumns = ({
   tag = "09 / Pricing",
-  title = "INVEST IN YOUR MINDSET",
+  title = "INVEST IN YOURSELF",
   description = "Select the program tier that fits your goals, from core UGC training to elite private coaching.",
   items = [],
   ariaLabel,
