@@ -215,7 +215,14 @@ function TrackCard({
           <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
             {item.subtitle}
           </p>
-          <h3 className="mt-2 text-balance text-[clamp(1.75rem,3.2vw,3rem)] font-bold leading-[1.05] tracking-[var(--heading-tracking)] text-foreground">
+          <h3
+            className={cn(
+              "mt-2 text-balance font-bold leading-[1.05] tracking-[var(--heading-tracking)] text-foreground",
+              isDesktop && item.title.includes("-")
+                ? "whitespace-nowrap text-[clamp(1.5rem,2.65vw,2.75rem)]"
+                : "text-[clamp(1.75rem,3.2vw,3rem)]"
+            )}
+          >
             {item.title}
           </h3>
           <p className={cn("text-[length:var(--text-body)] leading-[1.5] text-muted-foreground", isDesktop ? "mt-3" : "mt-4")}>

@@ -86,7 +86,7 @@ export default function FinalCta({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
-            className="mt-[1.25rem] max-w-[32rem] text-balance text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.045em] opacity-80"
+            className="mt-[1.25rem] max-w-[32rem] text-balance text-[length:var(--text-body-lg)] leading-[1.3] tracking-normal opacity-80"
           >
             {description}
           </motion.p>

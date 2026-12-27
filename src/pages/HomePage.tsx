@@ -133,7 +133,7 @@ export default function HomePage() {
         data-webild-section="UgcUniversitySection"
         data-webild-section-id="UgcUniversitySection-1"
         data-section="ugc-university"
-        className="relative z-[45] py-[var(--section-space)] chrome-section-glow"
+        className="relative z-[45] overflow-x-clip py-[var(--section-space)] chrome-section-glow"
       >
         <div className="mx-auto w-[var(--container)]">
           {/* UGC University Banner Intro */}
@@ -142,8 +142,8 @@ export default function HomePage() {
               04 / FEATURED PROGRAM
             </span>
             <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <h2 className="chrome-heading text-[length:var(--text-h2)] font-extrabold tracking-tight">
+              <div className="min-w-0">
+                <h2 className="chrome-heading text-[clamp(1.25rem,6.4vw,3.5rem)] md:text-[length:var(--text-h2)] font-extrabold tracking-tight leading-[1.05]">
                   UGC UNIVERSITY
                 </h2>
                 <p className="mt-2 text-[length:var(--text-body-lg)] font-medium text-foreground/90">

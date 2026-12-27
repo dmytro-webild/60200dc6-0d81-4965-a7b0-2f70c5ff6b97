@@ -110,12 +110,12 @@ const NavbarMenuPill = ({
                 <li key={`${i}-${item.href}`} className="border-b border-border pb-[clamp(0.25rem,1svh,0.75rem)]">
                   <a href={item.href} onClick={() => setOpen(false)} className="group flex items-start gap-[clamp(0.75rem,2vw,1.5rem)]">
                     <p className="pt-[0.6em] font-mono text-[length:var(--text-label)] text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
-                    <div className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
+                    <div className="min-w-0 overflow-hidden pb-[0.22em] pr-[0.15em] -mb-[0.15em]">
                       <motion.p
                         initial={reduce ? false : { y: "110%" }}
                         animate={{ y: "0%" }}
                         transition={{ duration: 1, ease: EXPO_OUT, delay: 0.2 + i * 0.06 }}
-                        className="text-[length:var(--text-h2)] leading-none tracking-[-0.045em] [overflow-wrap:anywhere] transition-colors duration-300 group-hover:text-accent"
+                        className="text-[clamp(1.75rem,7.2vw,3rem)] sm:text-[length:var(--text-h2)] leading-[1.3] tracking-[-0.03em] [overflow-wrap:anywhere] transition-colors duration-300 group-hover:text-accent"
                       >
                         {item.name}
                       </motion.p>
