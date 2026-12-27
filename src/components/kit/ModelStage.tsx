@@ -849,7 +849,7 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
       }}
       data-model-stage
       aria-hidden="true"
-      className="pointer-events-none relative z-10 h-[320px] w-full shrink-0 md:h-[440px] min-[1024px]:absolute min-[1024px]:inset-x-0 min-[1024px]:top-0 min-[1024px]:z-40 min-[1024px]:h-lvh"
+      className="pointer-events-none relative z-10 h-[320px] w-full shrink-0 md:h-[440px] min-[64rem]:absolute min-[64rem]:inset-x-0 min-[64rem]:top-0 min-[64rem]:z-40 min-[64rem]:h-lvh"
     >
       {webgl && (
         <ModelErrorBoundary fallback={null} onError={() => ready()}>
