@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { ReactLenis } from 'lenis/react'
 import { routes } from './routes'
 import Layout from './components/Layout'
@@ -174,7 +174,18 @@ function useExternalLinksNewTab() {
   }, [])
 }
 
+const DEFAULT_TITLE = 'UNDEFEATED | Join the Undefeated Community Today'
+
+function usePageTitle() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const match = routes.find((r) => r.path === pathname)
+    document.title = !match || match.path === '/' ? DEFAULT_TITLE : `${match.label} | UNDEFEATED`
+  }, [pathname])
+}
+
 function App() {
+  usePageTitle()
   useWebildSelectionBridge()
   useExternalLinksNewTab()
   useRenderProbe()

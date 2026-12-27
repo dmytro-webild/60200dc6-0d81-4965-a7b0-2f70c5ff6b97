@@ -37,7 +37,7 @@ export default function FinalCta({
     { text: "Disclaimer", href: "/disclaimer" },
   ],
   disclaimer = "For educational purposes only. Results are not guaranteed.",
-  copyright = "(c) 2026 Undefeated",
+  copyright = "© 2026 UNDEFEATED",
   ariaLabel,
   className,
 }: FinalCtaProps) {
