@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useState, type ComponentType } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { Fragment, useEffect, useRef, useState, type ComponentType } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import HorizontalScrollSection from "@/components/animation/HorizontalScrollSection";
@@ -113,6 +113,8 @@ function Header({
   reduce: boolean;
 }) {
   const kit = useKitMotion();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingInView = useInView(headingRef, { once: true, amount: "some" });
   const words = title.trim().split(/\s+/).filter(Boolean);
   const steps = tag.length;
 
@@ -130,15 +132,14 @@ function Header({
             {tag}
           </motion.p>
         )}
-        <h2 className="chrome-heading max-w-[14em] text-balance text-[length:var(--text-h2)] leading-none tracking-[-0.045em] font-extrabold">
+        <h2 ref={headingRef} className="chrome-heading max-w-[14em] text-balance text-[length:var(--text-h2)] leading-none tracking-[-0.045em] font-extrabold">
           {words.map((word, i) => (
             <Fragment key={i}>
               <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
                 <motion.div
                   initial={reduce ? false : { y: "110%" }}
-                  whileInView={{ y: "0%" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: kit.slow, ease: kit.ease, delay: i * 0.04 }}
+                  animate={headingInView || reduce ? { y: "0%" } : { y: "110%" }}
+                  transition={{ duration: 0.72, ease: kit.ease, delay: i * 0.025 }}
                   className="inline-block"
                 >
                   {word}
@@ -185,7 +186,7 @@ function TrackCard({
       className={cn(
         isDesktop
           ? "h-[clamp(24.5rem,calc(100svh-21.5rem),31rem)] w-[32vw] max-w-[32rem] px-[0.5rem]"
-          : "h-auto w-full min-w-0"
+          : "h-auto md:h-full w-full min-w-0"
       )}
     >
       <motion.div
@@ -197,7 +198,7 @@ function TrackCard({
           "group relative chrome-card flex w-full flex-col overflow-hidden transition-all duration-300 hover:border-white/40",
           isDesktop
             ? "h-full justify-between p-[clamp(1.25rem,2vw,2.25rem)]"
-            : "h-auto gap-5 p-5 sm:p-6"
+            : "h-auto md:h-full gap-5 p-5 sm:p-6"
         )}
       >
         {/* Top Header: Badge & Icon */}
@@ -231,7 +232,7 @@ function TrackCard({
         </div>
 
         {/* Bottom Tags */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-border/80 pt-3.5">
+        <div className={cn("flex flex-wrap items-center gap-2 border-t border-border/80 pt-3.5", !isDesktop && "md:mt-auto")}>
           {item.tags.map((tag, t) => (
             <span
               key={t}
@@ -290,7 +291,7 @@ export default function SkillTracksSection({
       ) : (
         <div className="mx-auto w-[var(--container)]">
           {header}
-          <div className="mt-8 grid grid-cols-1 items-start gap-4 md:mt-10 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 items-start gap-4 md:mt-10 md:grid-cols-2 md:items-stretch">
             {items.map((item, index) => (
               <TrackCard
                 key={item.title}

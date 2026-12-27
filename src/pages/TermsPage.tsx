@@ -23,7 +23,7 @@ export default function TermsPage() {
         >
           <Link
             to="/"
-            className="inline-flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground hover:text-foreground transition-colors group"
+            className="inline-flex min-h-[44px] items-center gap-2 py-3 min-[1024px]:min-h-0 min-[1024px]:py-0 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground hover:text-foreground transition-colors group"
           >
             <span className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
             <span>Back to Home</span>

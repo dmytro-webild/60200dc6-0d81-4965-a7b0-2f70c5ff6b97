@@ -1,5 +1,5 @@
-import { useId, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useId, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
@@ -31,7 +31,9 @@ const FaqHairlineIndex = ({
 }: FaqHairlineIndexProps) => {
   const [open, setOpen] = useState<number | null>(0);
   const reduce = useReducedMotion();
-  const { ease, base, slow } = useKitMotion();
+  const { ease, base } = useKitMotion();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingInView = useInView(headingRef, { once: true, amount: "some" });
   const id = useId();
   const typing = (tag?.length ?? 0) * 0.02;
   const words = title.split(" ");
@@ -57,16 +59,16 @@ const FaqHairlineIndex = ({
             </div>
           )}
           <motion.h2
+            ref={headingRef}
             aria-label={title}
             initial={reduce ? false : "hidden"}
-            whileInView="show"
-            viewport={{ once: true }}
-            transition={{ staggerChildren: 0.04, delayChildren: 0.15 }}
+            animate={headingInView || reduce ? "show" : "hidden"}
+            transition={{ staggerChildren: 0.03, delayChildren: 0 }}
             className="chrome-heading mt-4 font-[family-name:var(--font-heading)] text-lg sm:text-xl lg:text-2xl font-extrabold leading-snug tracking-tight uppercase lg:mt-6 max-w-full break-words"
           >
             {words.map((word, index) => (
               <div key={index} aria-hidden="true" className={cn("-mb-[0.15em] block overflow-hidden pb-[0.15em] align-top", index < words.length - 1 && "mb-1")}>
-                <motion.div variants={{ hidden: { y: "110%" }, show: { y: "0%" } }} transition={{ duration: slow, ease }} className="inline-block">
+                <motion.div variants={{ hidden: { y: "110%" }, show: { y: "0%" } }} transition={{ duration: 0.72, ease }} className="inline-block">
                   {word}
                 </motion.div>
               </div>

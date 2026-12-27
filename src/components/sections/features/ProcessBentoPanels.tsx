@@ -1,5 +1,5 @@
-import { Fragment } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { Fragment, useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
@@ -34,6 +34,8 @@ const ProcessBentoPanels = ({
 }: ProcessBentoPanelsProps) => {
   const reduce = useReducedMotion() ?? false;
   const kit = useKitMotion();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingInView = useInView(headingRef, { once: true, amount: "some" });
   const words = title ? title.split(/\s+/) : [];
   const labelSteps = tag.length;
 
@@ -53,15 +55,14 @@ const ProcessBentoPanels = ({
         )}
 
         <div className="mt-[1.75rem] flex flex-col gap-[1.5rem] lg:mt-[2.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[5rem]">
-          <h2 className="chrome-heading min-w-0 text-balance text-[length:var(--text-h2)] font-extrabold [overflow-wrap:anywhere]">
+          <h2 ref={headingRef} className="chrome-heading min-w-0 text-balance text-[length:var(--text-h2)] font-extrabold [overflow-wrap:anywhere]">
             {words.map((word, i) => (
               <Fragment key={i}>
                 <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
                   <motion.div
                     initial={reduce ? false : { y: "110%" }}
-                    whileInView={{ y: "0%" }}
-                    viewport={{ once: true }}
-                    transition={{ duration: kit.base, ease: kit.ease, delay: labelSteps * 0.02 + i * 0.04 }}
+                    animate={headingInView || reduce ? { y: "0%" } : { y: "110%" }}
+                    transition={{ duration: 0.72, ease: kit.ease, delay: i * 0.03 }}
                     className="inline-block"
                   >
                     {word}
