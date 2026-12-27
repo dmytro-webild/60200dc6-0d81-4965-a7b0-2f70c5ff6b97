@@ -723,7 +723,6 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
     let scale: number;
     if (motion) {
       const spot = isSmallView ? (window.innerWidth < 768 ? motion.sm : motion.md) : motion.lg;
-      const reach = spot.scale * Math.min(vw, vh) * pose.scale * restUpp;
       const drift = fl * motion.float;
       const lean = tilt * motion.pointer;
       if (!CALM?.matches && root.visible) store.spin += dt * motion.spin;
@@ -790,10 +789,32 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
           (pose.rz + Math.sin(t * 0.3) * 2 * drift) * DEG,
         );
       } else {
-        scale = (reach / size) * (1 + Math.sin(p * Math.PI * 3) * (sc?.scale ?? 0));
+        const restDepth = Math.max(0.5, radius - restZ);
+        const rightMargin = Math.max(16, Math.min(28, vw * 0.02));
+        const rightWorld = (vw - rightMargin - vw / 2) * restUpp;
+        const restCx = (spot.x - 0.5 + wave * (sc?.x ?? 0)) * vw * restUpp;
+        const distR = Math.hypot(restDepth, rightWorld);
+        const maxWorldR = Math.max(0.05, ((rightWorld - restCx) * restDepth) / distR);
+        const targetScale = (spot.scale * vh * pose.scale * restUpp) / Math.max(2 * rig.halfH, 1e-6);
+        const maxScaleRight = (maxWorldR * 0.96) / Math.max(rig.xzRadius, 1e-6);
+        const scrollScale = Math.min(1, 1 + Math.sin(p * Math.PI * 3) * (sc?.scale ?? 0));
+        scale = Math.min(targetScale, maxScaleRight) * scrollScale;
+        const halfModelH = scale * rig.halfH;
+        const halfModelHPx = halfModelH / Math.max(restUpp, 1e-6);
+        const navClearance = 84;
+        const rawCenterY = store.heroCenterY > 0 ? store.heroCenterY : vh * spot.y;
+        const minCenterY = navClearance + halfModelHPx + 12;
+        const maxCenterY = vh - halfModelHPx - 16;
+        const targetCenterY = minCenterY <= maxCenterY ? Math.max(minCenterY, Math.min(maxCenterY, rawCenterY)) : vh * 0.5;
+        const spareWorldX = Math.max(0, maxWorldR - scale * rig.xzRadius);
+        const swayBoundX = Math.min(spareWorldX, maxWorldR * 0.04);
+        const swayBoundY = halfModelH * 0.04;
+        const swayX = Math.max(-swayBoundX, Math.min(swayBoundX, (Math.sin(t * 0.37) * 0.03 * drift + store.px * 0.04 * lean) * halfModelH));
+        const swayY = Math.max(-swayBoundY, Math.min(swayBoundY, (Math.sin(t * 0.8) * 0.04 * drift - store.py * 0.03 * lean) * halfModelH));
+        const cx = (spot.x - 0.5 + wave * (sc?.x ?? 0)) * vw * upp;
         root.position.set(
-          (spot.x - 0.5 + wave * (sc?.x ?? 0)) * vw * upp + (Math.sin(t * 0.37) * 0.03 * drift + store.px * 0.04 * lean) * reach,
-          (0.5 - spot.y) * vh * upp + (Math.sin(t * 0.8) * 0.04 * drift - store.py * 0.03 * lean) * reach,
+          cx + swayX,
+          (0.5 - targetCenterY / vh) * vh * upp + swayY,
           z,
         );
         root.rotation.set(
@@ -948,7 +969,7 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
       }}
       data-model-stage
       aria-hidden="true"
-      className="pointer-events-none relative z-10 h-[320px] w-full shrink-0 md:h-[440px] min-[900px]:absolute min-[900px]:inset-x-0 min-[900px]:top-0 min-[900px]:z-40 min-[900px]:h-lvh"
+      className="pointer-events-none relative z-10 h-[320px] w-full shrink-0 md:max-[900px]:h-[440px] min-[900px]:absolute min-[900px]:inset-x-0 min-[900px]:top-0 min-[900px]:z-40 min-[900px]:h-svh"
     >
       {webgl && (
         <ModelErrorBoundary fallback={null} onError={() => ready()}>
