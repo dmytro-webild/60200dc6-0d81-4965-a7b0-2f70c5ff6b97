@@ -361,7 +361,7 @@ export default function TermsPage() {
         tag="UNDEFEATED / LEGAL"
         title="JOIN THE UNDEFEATED COMMUNITY TODAY"
         description="Connect with members building real income streams online."
-        button={{ text: "JOIN THE DISCORD, FREE", href: "https://discord.gg/WxWZ4ugJj" }}
+        button={{ text: "JOIN THE DISCORD, FREE", href: "https://discord.gg/GgCJfsP4A" }}
       />
     </div>
   );
