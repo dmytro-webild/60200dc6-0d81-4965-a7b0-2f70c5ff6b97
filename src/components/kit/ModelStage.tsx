@@ -251,6 +251,20 @@ const buildRig = (source: THREE.Object3D, node: string | undefined, size: number
   const centre = placed.getCenter(new THREE.Vector3());
   fit.position.sub(centre);
   const span = placed.getSize(new THREE.Vector3());
+  root.updateMatrixWorld(true);
+  let maxDistSq = 0;
+  const vertex = new THREE.Vector3();
+  object.traverse((child) => {
+    const mesh = child as THREE.Mesh;
+    if (!mesh.isMesh || !mesh.geometry?.attributes?.position) return;
+    const pos = mesh.geometry.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      vertex.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+      const d2 = vertex.lengthSq();
+      if (d2 > maxDistSq) maxDistSq = d2;
+    }
+  });
+  const boundRadius = Math.sqrt(maxDistSq) || Math.hypot(span.x, span.y, span.z) / 2;
 
   const materials: THREE.MeshPhysicalMaterial[] = [];
   let tris = 0;
@@ -308,7 +322,7 @@ const buildRig = (source: THREE.Object3D, node: string | undefined, size: number
   });
 
   const pitch = dims.y < Math.min(dims.x, dims.z) ? -1 : 1;
-  return { root, materials, xroot, xrootZ: xroot?.position.z ?? 0, parts, named: named.length > 0, loose, wide: span.x / size, tall: span.y / size, pitch, tris };
+  return { root, materials, xroot, xrootZ: xroot?.position.z ?? 0, parts, named: named.length > 0, loose, wide: span.x / size, tall: span.y / size, boundRadius, pitch, tris };
 };
 
 const sample = (store: Store, s: number) => {
@@ -616,8 +630,9 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
     camera.position.set(0, 0, radius);
     camera.lookAt(0, 0, 0);
 
+    const isSmallView = typeof window !== "undefined" ? window.innerWidth < 1024 : vw < 1024;
     const restZ = motion ? 0 : pose.z;
-    const z = restZ + 10 * fly;
+    const z = restZ + (isSmallView && motion ? 0 : 10 * fly);
     const depth = Math.max(0.5, radius - z);
     const upp = (2 * depth * Math.tan((fov * DEG) / 2)) / vh;
 
@@ -650,7 +665,7 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
     const fl = CALM?.matches ? 0 : tilt * (1 - F) * (root.visible ? 1 : 0);
     let scale: number;
     if (motion) {
-      const spot = vw < 768 ? motion.sm : vw < 1024 ? motion.md : motion.lg;
+      const spot = isSmallView ? (window.innerWidth < 768 ? motion.sm : motion.md) : motion.lg;
       const reach = spot.scale * Math.min(vw, vh) * pose.scale * restUpp;
       const drift = fl * motion.float;
       const lean = tilt * motion.pointer;
@@ -659,17 +674,35 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
       const pRaw = sc && !CALM?.matches ? clamp01(store.smooth / Math.max(1, store.max)) : 0;
       const p = ease(pRaw);
       const wave = Math.sin(p * Math.PI * 2);
-      scale = (reach / size) * (1 + Math.sin(p * Math.PI * 3) * (sc?.scale ?? 0));
-      root.position.set(
-        (spot.x - 0.5 + wave * (sc?.x ?? 0)) * vw * upp + (Math.sin(t * 0.37) * 0.03 * drift + store.px * 0.04 * lean) * reach,
-        (0.5 - spot.y) * vh * upp + (Math.sin(t * 0.8) * 0.04 * drift - store.py * 0.03 * lean) * reach,
-        z,
-      );
-      root.rotation.set(
-        (pose.rx - 54 * fly + wave * (sc?.tilt ?? 0) + store.py * 14 * lean + Math.cos(t * 0.5) * 4 * drift) * rig.pitch * DEG,
-        (pose.ry + 81 * fly + p * (sc?.rotate ?? 0) + store.spin + store.px * 22 * lean + Math.sin(t * 0.4) * 5 * drift) * DEG,
-        (pose.rz + Math.sin(t * 0.3) * 2 * drift) * DEG,
-      );
+      if (isSmallView) {
+        const tanV = Math.tan((fov * DEG) / 2);
+        const minTan = Math.min(tanV, tanV * aspect);
+        const fitTan = Math.min(spot.scale, 0.82) * minTan;
+        const fitRadius = (radius * fitTan) / Math.sqrt(1 + fitTan * fitTan);
+        scale = fitRadius / Math.max(rig.boundRadius, 1e-6);
+        root.position.set(
+          (spot.x - 0.5) * vw * upp + Math.sin(t * 0.37) * 0.02 * drift * fitRadius,
+          (0.5 - spot.y) * vh * upp + Math.sin(t * 0.8) * 0.02 * drift * fitRadius,
+          z,
+        );
+        root.rotation.set(
+          (pose.rx - 54 * fly + Math.cos(t * 0.5) * 4 * drift) * rig.pitch * DEG,
+          (pose.ry + 81 * fly + p * (sc?.rotate ?? 0) + store.spin + Math.sin(t * 0.4) * 5 * drift) * DEG,
+          (pose.rz + Math.sin(t * 0.3) * 2 * drift) * DEG,
+        );
+      } else {
+        scale = (reach / size) * (1 + Math.sin(p * Math.PI * 3) * (sc?.scale ?? 0));
+        root.position.set(
+          (spot.x - 0.5 + wave * (sc?.x ?? 0)) * vw * upp + (Math.sin(t * 0.37) * 0.03 * drift + store.px * 0.04 * lean) * reach,
+          (0.5 - spot.y) * vh * upp + (Math.sin(t * 0.8) * 0.04 * drift - store.py * 0.03 * lean) * reach,
+          z,
+        );
+        root.rotation.set(
+          (pose.rx - 54 * fly + wave * (sc?.tilt ?? 0) + store.py * 14 * lean + Math.cos(t * 0.5) * 4 * drift) * rig.pitch * DEG,
+          (pose.ry + 81 * fly + p * (sc?.rotate ?? 0) + store.spin + store.px * 22 * lean + Math.sin(t * 0.4) * 5 * drift) * DEG,
+          (pose.rz + Math.sin(t * 0.3) * 2 * drift) * DEG,
+        );
+      }
       if (drift > 0.001 || (motion.spin && root.visible && !CALM?.matches)) moving = true;
     } else {
       scale = (fit * restUpp) / size;
@@ -816,11 +849,12 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
       }}
       data-model-stage
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 z-40 h-lvh"
+      className="pointer-events-none relative z-10 h-[320px] w-full shrink-0 md:h-[440px] min-[1024px]:absolute min-[1024px]:inset-x-0 min-[1024px]:top-0 min-[1024px]:z-40 min-[1024px]:h-lvh"
     >
       {webgl && (
         <ModelErrorBoundary fallback={null} onError={() => ready()}>
         <Canvas
+          className="pointer-events-none"
           frameloop="demand"
           flat={watch}
           linear={watch}
