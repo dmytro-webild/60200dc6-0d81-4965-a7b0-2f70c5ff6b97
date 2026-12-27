@@ -94,14 +94,14 @@ const HeroShapeSplit = ({
       aria-label={ariaLabel ?? "Intro"}
       className={cn("relative overflow-x-clip text-foreground", className)}
     >
-      <div className="relative overflow-hidden min-[1024px]:min-h-svh">
-        <div className="relative mx-auto flex w-[var(--container)] flex-col pb-4 pt-[clamp(6.5rem,12svh,8rem)] min-[1024px]:min-h-svh min-[1024px]:pb-[clamp(4rem,12svh,7rem)] min-[1024px]:pt-[clamp(7.5rem,18svh,11rem)]">
+      <div className="relative overflow-hidden min-[900px]:min-h-svh">
+        <div className="relative mx-auto flex w-[var(--container)] flex-col pb-4 pt-[clamp(6.5rem,12svh,8rem)] min-[900px]:min-h-svh min-[900px]:pb-[clamp(4rem,12svh,7rem)] min-[900px]:pt-[clamp(7.5rem,18svh,11rem)]">
           <div
             className={cn(
               "relative z-10 flex flex-col",
               isCenter
                 ? "mx-auto items-center text-center max-w-4xl"
-                : "w-full items-start min-[1024px]:w-3/5 min-[1024px]:pr-[var(--gap)]"
+                : "w-full items-start min-[900px]:w-3/5 min-[900px]:pr-[var(--gap)]"
             )}
           >
             <div className="flex items-center gap-[0.875rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">

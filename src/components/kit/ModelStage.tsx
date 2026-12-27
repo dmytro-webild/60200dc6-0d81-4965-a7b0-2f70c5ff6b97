@@ -37,6 +37,7 @@ type Store = {
   shown: number;
   stage: HTMLElement | null;
   view: string;
+  safeLeft: number;
   ready: () => void;
 };
 type Finish = { color?: string; metalness?: number; roughness?: number };
@@ -417,6 +418,26 @@ const scan = (store: Store) => {
   store.max = max;
 };
 
+const measureHeroRight = (store: Store) => {
+  const stage = store.stage;
+  if (!stage) return;
+  const hero = stage.parentElement?.querySelector("section");
+  if (!hero) return;
+  const stageRect = stage.getBoundingClientRect();
+  if (stageRect.width < 1) return;
+  let maxRight = 0;
+  hero.querySelectorAll<HTMLElement>("h1 > div, p, a, .whitespace-nowrap").forEach((el) => {
+    if (el.classList.contains("sr-only")) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 1 || rect.height <= 1) return;
+    const style = window.getComputedStyle(el);
+    if (style.display === "none" || style.visibility === "hidden") return;
+    const right = rect.right - stageRect.left;
+    if (right > maxRight) maxRight = right;
+  });
+  store.safeLeft = maxRight;
+};
+
 const v3 = new THREE.Vector3();
 
 function Model({ src, ...rest }: RigProps & { src: string }) {
@@ -522,6 +543,7 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
     document.documentElement.dataset.modelShape = rig.wide > rig.tall * 1.4 ? "long" : "tall";
     const rescan = () => {
       scan(store);
+      measureHeroRight(store);
       const view = `${window.innerWidth}x${store.stage?.clientHeight ?? 0}`;
       if (store.view && store.view !== view) store.smooth = window.scrollY;
       store.view = view;
@@ -532,6 +554,19 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
       timer = window.setTimeout(rescan, 150);
     };
     const frame = requestAnimationFrame(rescan);
+    const onResize = () => {
+      measureHeroRight(store);
+      invalidate();
+    };
+    const onFonts = () => {
+      measureHeroRight(store);
+      invalidate();
+    };
+    const fonts = typeof document !== "undefined" ? document.fonts : undefined;
+    if (fonts) {
+      void fonts.ready.then(onFonts);
+      fonts.addEventListener?.("loadingdone", onFonts);
+    }
     const onScroll = () => invalidate();
     const onIntro = () => {
       if (store.introStart === null) store.introStart = performance.now() / 1000;
@@ -559,6 +594,7 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
     fine.addEventListener("change", onFine);
     window.addEventListener("pointermove", onPointer, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("kit:intro", onIntro);
     return () => {
       window.removeEventListener("pointermove", onPointer);
@@ -569,7 +605,9 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
       mutation.disconnect();
       fine.removeEventListener("change", onFine);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("kit:intro", onIntro);
+      fonts?.removeEventListener?.("loadingdone", onFonts);
       delete document.documentElement.dataset.modelShape;
     };
   }, [store, invalidate, rig, size]);
@@ -630,9 +668,11 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
     camera.position.set(0, 0, radius);
     camera.lookAt(0, 0, 0);
 
-    const isSmallView = typeof window !== "undefined" ? window.innerWidth < 1024 : vw < 1024;
+    const winW = typeof window !== "undefined" ? window.innerWidth : vw;
+    const isSmallView = winW < 900;
+    const isCompactView = winW >= 900 && winW < 1280;
     const restZ = motion ? 0 : pose.z;
-    const z = restZ + (isSmallView && motion ? 0 : 10 * fly);
+    const z = restZ + ((isSmallView || isCompactView) && motion ? 0 : 10 * fly);
     const depth = Math.max(0.5, radius - z);
     const upp = (2 * depth * Math.tan((fov * DEG) / 2)) / vh;
 
@@ -688,6 +728,42 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
         root.rotation.set(
           (pose.rx - 54 * fly + Math.cos(t * 0.5) * 4 * drift) * rig.pitch * DEG,
           (pose.ry + 81 * fly + p * (sc?.rotate ?? 0) + store.spin + Math.sin(t * 0.4) * 5 * drift) * DEG,
+          (pose.rz + Math.sin(t * 0.3) * 2 * drift) * DEG,
+        );
+      } else if (isCompactView) {
+        const rightMargin = Math.max(16, Math.min(24, vw * 0.02));
+        const textGap = Math.max(24, Math.min(36, vw * 0.028));
+        const baseTextRight = store.safeLeft > 0 ? store.safeLeft : vw * 0.59;
+        const textRight =
+          typeof document !== "undefined" && document.fonts && document.fonts.status !== "loaded"
+            ? Math.max(baseTextRight, vw * 0.59)
+            : baseTextRight;
+        const safeRight = vw - rightMargin;
+        const safeLeft = Math.min(textRight + textGap, safeRight - 80);
+        const zoneW = safeRight - safeLeft;
+        const leftWorld = (safeLeft - vw / 2) * upp;
+        const rightWorld = (safeRight - vw / 2) * upp;
+        const distA = Math.hypot(depth, leftWorld);
+        const distB = Math.hypot(depth, rightWorld);
+        const cx = (leftWorld * distB + rightWorld * distA) / (distA + distB);
+        const maxDistX = ((cx - leftWorld) * depth) / distA;
+        const maxHalfH = Math.min(vh * 0.36, zoneW * 0.5) * upp;
+        const maxDistY = (maxHalfH * depth) / Math.hypot(depth, maxHalfH);
+        const safeRadius = Math.max(0.05, Math.min(maxDistX, maxDistY) * 0.92);
+        const scrollScale = Math.min(1, 1 + Math.sin(p * Math.PI * 3) * (sc?.scale ?? 0));
+        const fitRadius = safeRadius * scrollScale;
+        scale = fitRadius / Math.max(rig.boundRadius, 1e-6);
+        const swayBound = safeRadius * 0.04;
+        const swayX = Math.max(-swayBound, Math.min(swayBound, (Math.sin(t * 0.37) * 0.03 * drift + store.px * 0.04 * lean) * safeRadius));
+        const swayY = Math.max(-swayBound, Math.min(swayBound, (Math.sin(t * 0.8) * 0.04 * drift - store.py * 0.03 * lean) * safeRadius));
+        root.position.set(
+          cx + swayX,
+          (0.5 - spot.y) * vh * upp + swayY,
+          z,
+        );
+        root.rotation.set(
+          (pose.rx - 54 * fly + wave * (sc?.tilt ?? 0) + store.py * 14 * lean + Math.cos(t * 0.5) * 4 * drift) * rig.pitch * DEG,
+          (pose.ry + 81 * fly + p * (sc?.rotate ?? 0) + store.spin + store.px * 22 * lean + Math.sin(t * 0.4) * 5 * drift) * DEG,
           (pose.rz + Math.sin(t * 0.3) * 2 * drift) * DEG,
         );
       } else {
@@ -807,7 +883,7 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
   hide ??= watch ? WATCH_HIDE : NO_HIDE;
   const ready = useWebildHold();
   const store = useMemo<Store>(
-    () => ({ keys: [], parts: [], smooth: typeof window === "undefined" ? 0 : window.scrollY, focus: 0, introStart: skipIntro ? -10 : null, px: 0, py: 0, tx: 0, ty: 0, vx: 0, vy: 0, spin: 0, size: 1, wide: 1, tall: 1, max: 1, found: null, hides: [], shown: 1, stage: null, view: "", ready }),
+    () => ({ keys: [], parts: [], smooth: typeof window === "undefined" ? 0 : window.scrollY, focus: 0, introStart: skipIntro ? -10 : null, px: 0, py: 0, tx: 0, ty: 0, vx: 0, vy: 0, spin: 0, size: 1, wide: 1, tall: 1, max: 1, found: null, hides: [], shown: 1, stage: null, view: "", safeLeft: 0, ready }),
     [ready, skipIntro],
   );
   const { md: fixedMd, sm: fixedSm, scroll, ...fixedLg } = fixed ?? {};
@@ -849,7 +925,7 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
       }}
       data-model-stage
       aria-hidden="true"
-      className="pointer-events-none relative z-10 h-[320px] w-full shrink-0 md:h-[440px] min-[64rem]:absolute min-[64rem]:inset-x-0 min-[64rem]:top-0 min-[64rem]:z-40 min-[64rem]:h-lvh"
+      className="pointer-events-none relative z-10 h-[320px] w-full shrink-0 md:h-[440px] min-[900px]:absolute min-[900px]:inset-x-0 min-[900px]:top-0 min-[900px]:z-40 min-[900px]:h-lvh"
     >
       {webgl && (
         <ModelErrorBoundary fallback={null} onError={() => ready()}>
