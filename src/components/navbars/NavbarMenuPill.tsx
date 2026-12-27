@@ -133,6 +133,8 @@ const NavbarMenuPill = ({
               >
                 <a
                   href={contact.href}
+                  target={contact.href.startsWith("http") ? "_blank" : undefined}
+                  rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="group inline-flex min-h-[44px] items-center py-3 min-[1024px]:min-h-0 min-[1024px]:py-0"
                 >
                   <span className="btn-link normal-case group-hover:bg-[length:100%_1px]">
