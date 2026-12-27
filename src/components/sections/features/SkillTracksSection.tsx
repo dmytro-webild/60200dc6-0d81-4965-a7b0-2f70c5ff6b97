@@ -55,7 +55,7 @@ const DEFAULT_TRACKS: TrackItem[] = [
     title: "UGC",
     category: "TRACK 01",
     subtitle: "USER-GENERATED CONTENT",
-    description: "Get paid by brands to film short-form videos on your phone with zero followers or audience.",
+    description: "Get paid by brands to film short-form videos on your phone, even with zero followers.",
     tags: ["Brand Deals", "Zero Followers", "Retainer Income"],
     icon: Video,
   },

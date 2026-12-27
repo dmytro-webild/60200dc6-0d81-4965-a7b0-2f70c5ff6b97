@@ -172,7 +172,7 @@ export default function HomePage() {
                   <span className="font-mono text-[0.75rem] font-bold text-foreground">02</span>
                   <h3 className="mt-2 text-[length:var(--text-h3)] font-extrabold text-white">Produce</h3>
                   <p className="mt-2 text-[length:var(--text-body)] text-muted-foreground">
-                    Recreate proven formats that land deals, post at volume.
+                    Recreate proven formats that land deals, and post at volume.
                   </p>
                 </div>
                 <div className="chrome-card flex flex-col p-6">
@@ -203,7 +203,7 @@ export default function HomePage() {
           items={[
             {
               title: "Essentials",
-              description: "Core video modules, UGC campaign board, and weekly group coaching.",
+              description: "Full course, 3 live group calls every week, the open campaign board and the private Discord.",
               price: "$1,000",
               period: "One-time payment",
               specs: [
@@ -227,7 +227,7 @@ export default function HomePage() {
             },
             {
               title: "Elite",
-              description: "Full 4-stage course, 1-on-1 coaching with Caleb, and premium campaigns.",
+              description: "Everything in Essentials, plus 1-on-1 calls with Caleb and his personal number.",
               price: "$2,500",
               period: "One-time payment",
               badge: "MOST COMPLETE",
@@ -277,17 +277,17 @@ export default function HomePage() {
             {
               title: "What is UGC University?",
               description:
-                "UGC University is a specialized program within Undefeated teaching creators how to film high-converting videos and land paid brand deals with zero followers.",
+                "UGC University is a specialized program within UNDEFEATED teaching creators how to film high-converting videos and land paid brand deals with zero followers.",
             },
             {
               title: "Do I need followers for UGC?",
               description:
-                "No. Brands buy content to run as paid ads on their own accounts, not your audience reach.",
+                "No. Brands pay for content to run as ads on their own accounts, so your follower count doesn't matter.",
             },
             {
               title: "Do I need expensive camera gear?",
               description:
-                "No, a modern smartphone is all you need to start producing client-ready ad visuals.",
+                "No. A modern smartphone is all you need to start making client-ready ads.",
             },
           ]}
         />
