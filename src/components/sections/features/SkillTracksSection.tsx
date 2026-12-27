@@ -1,4 +1,4 @@
-import { Fragment, type ComponentType } from "react";
+import { Fragment, useEffect, useState, type ComponentType } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -15,6 +15,22 @@ import {
 } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(min-width: 1024px)").matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  return isDesktop;
+}
 
 export type TrackItem = {
   title: string;
@@ -153,49 +169,62 @@ function TrackCard({
   index,
   total,
   reduce,
+  isDesktop,
 }: {
   item: TrackItem;
   index: number;
   total: number;
   reduce: boolean;
+  isDesktop: boolean;
 }) {
   const kit = useKitMotion();
   const IconComponent = item.icon;
 
   return (
-    <article className="h-[max(22rem,calc(100svh-24rem))] w-[85vw] max-w-[32rem] px-[0.5rem] md:w-[45vw] lg:h-[max(25rem,calc(100svh-18rem))] lg:w-[32vw]">
+    <article
+      className={cn(
+        isDesktop
+          ? "h-[clamp(24.5rem,calc(100svh-21.5rem),31rem)] w-[32vw] max-w-[32rem] px-[0.5rem]"
+          : "h-auto w-full min-w-0"
+      )}
+    >
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: kit.slow, ease: kit.ease, delay: index * 0.06 }}
-        className="group relative chrome-card flex size-full flex-col justify-between overflow-hidden p-[clamp(1.5rem,2.5vw,2.5rem)] transition-all duration-300 hover:border-white/40"
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: kit.slow, ease: kit.ease, delay: isDesktop ? index * 0.06 : 0 }}
+        className={cn(
+          "group relative chrome-card flex w-full flex-col overflow-hidden transition-all duration-300 hover:border-white/40",
+          isDesktop
+            ? "h-full justify-between p-[clamp(1.25rem,2vw,2.25rem)]"
+            : "h-auto gap-5 p-5 sm:p-6"
+        )}
       >
         {/* Top Header: Badge & Icon */}
-        <div className="flex items-start justify-between gap-4 font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
-          <span className="border border-border/80 bg-foreground/5 px-3 py-1 font-mono text-[length:var(--text-label)] tracking-wider text-muted-foreground">
+        <div className="flex items-start justify-between gap-3 font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
+          <span className="min-w-0 border border-border/80 bg-foreground/5 px-3 py-1 font-mono text-[length:var(--text-label)] tracking-wider text-muted-foreground">
             {item.category} ({String(index + 1).padStart(2, "0")}/{String(total).padStart(2, "0")})
           </span>
-          <div className="flex size-10 items-center justify-center border border-border/80 bg-foreground/5 text-foreground transition-transform duration-300 group-hover:scale-110 group-hover:border-foreground/40">
+          <div className="flex size-10 shrink-0 items-center justify-center border border-border/80 bg-foreground/5 text-foreground transition-transform duration-300 group-hover:scale-110 group-hover:border-foreground/40">
             <IconComponent className="size-5" />
           </div>
         </div>
 
         {/* Center: Title & Subtitle */}
-        <div className="my-auto py-6">
+        <div className={cn(isDesktop ? "my-auto py-3" : "py-1")}>
           <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
             {item.subtitle}
           </p>
           <h3 className="mt-2 text-balance text-[clamp(1.75rem,3.2vw,3rem)] font-bold leading-[1.05] tracking-[var(--heading-tracking)] text-foreground">
             {item.title}
           </h3>
-          <p className="mt-4 text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
+          <p className={cn("text-[length:var(--text-body)] leading-[1.5] text-muted-foreground", isDesktop ? "mt-3" : "mt-4")}>
             {item.description}
           </p>
         </div>
 
         {/* Bottom Tags */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-border/80 pt-4">
+        <div className="flex flex-wrap items-center gap-2 border-t border-border/80 pt-3.5">
           {item.tags.map((tag, t) => (
             <span
               key={t}
@@ -222,24 +251,52 @@ export default function SkillTracksSection({
   className,
 }: SkillTracksSectionProps) {
   const reduce = useReducedMotion() ?? false;
+  const isDesktop = useIsDesktop();
+  const header = <Header tag={tag} title={title} description={description} reduce={reduce} />;
 
   return (
     <section
       aria-label={ariaLabel ?? title}
       className={cn("relative overflow-x-clip text-foreground py-[var(--section-space)]", className)}
     >
-      <HorizontalScrollSection
-        compact
-        progress={true}
-        header={<Header tag={tag} title={title} description={description} reduce={reduce} />}
-        headerClassName="w-[var(--container)] max-w-none px-0"
-        trackClassName="gap-4 px-4 md:gap-6"
-        className="py-0"
-      >
-        {items.map((item, index) => (
-          <TrackCard key={item.title} item={item} index={index} total={items.length} reduce={reduce} />
-        ))}
-      </HorizontalScrollSection>
+      {isDesktop ? (
+        <HorizontalScrollSection
+          compact
+          progress={true}
+          header={header}
+          headerClassName="w-[var(--container)] max-w-none px-0"
+          trackClassName="gap-4 px-4 md:gap-6"
+          progressClassName="w-[var(--container)] px-0"
+          className="py-0"
+        >
+          {items.map((item, index) => (
+            <TrackCard
+              key={item.title}
+              item={item}
+              index={index}
+              total={items.length}
+              reduce={reduce}
+              isDesktop={true}
+            />
+          ))}
+        </HorizontalScrollSection>
+      ) : (
+        <div className="mx-auto w-[var(--container)]">
+          {header}
+          <div className="mt-8 grid grid-cols-1 items-start gap-4 md:mt-10 md:grid-cols-2">
+            {items.map((item, index) => (
+              <TrackCard
+                key={item.title}
+                item={item}
+                index={index}
+                total={items.length}
+                reduce={reduce}
+                isDesktop={false}
+              />
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
