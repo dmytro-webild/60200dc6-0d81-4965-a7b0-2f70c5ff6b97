@@ -38,6 +38,7 @@ type Store = {
   stage: HTMLElement | null;
   view: string;
   safeLeft: number;
+  heroCenterY: number;
   ready: () => void;
 };
 type Finish = { color?: string; metalness?: number; roughness?: number };
@@ -254,6 +255,8 @@ const buildRig = (source: THREE.Object3D, node: string | undefined, size: number
   const span = placed.getSize(new THREE.Vector3());
   root.updateMatrixWorld(true);
   let maxDistSq = 0;
+  let maxXzSq = 0;
+  let maxAbsY = 0;
   const vertex = new THREE.Vector3();
   object.traverse((child) => {
     const mesh = child as THREE.Mesh;
@@ -263,9 +266,15 @@ const buildRig = (source: THREE.Object3D, node: string | undefined, size: number
       vertex.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
       const d2 = vertex.lengthSq();
       if (d2 > maxDistSq) maxDistSq = d2;
+      const xz2 = vertex.x * vertex.x + vertex.z * vertex.z;
+      if (xz2 > maxXzSq) maxXzSq = xz2;
+      const absY = Math.abs(vertex.y);
+      if (absY > maxAbsY) maxAbsY = absY;
     }
   });
   const boundRadius = Math.sqrt(maxDistSq) || Math.hypot(span.x, span.y, span.z) / 2;
+  const xzRadius = Math.sqrt(maxXzSq) || Math.hypot(span.x, span.z) / 2;
+  const halfH = maxAbsY || span.y / 2;
 
   const materials: THREE.MeshPhysicalMaterial[] = [];
   let tris = 0;
@@ -323,7 +332,7 @@ const buildRig = (source: THREE.Object3D, node: string | undefined, size: number
   });
 
   const pitch = dims.y < Math.min(dims.x, dims.z) ? -1 : 1;
-  return { root, materials, xroot, xrootZ: xroot?.position.z ?? 0, parts, named: named.length > 0, loose, wide: span.x / size, tall: span.y / size, boundRadius, pitch, tris };
+  return { root, materials, xroot, xrootZ: xroot?.position.z ?? 0, parts, named: named.length > 0, loose, wide: span.x / size, tall: span.y / size, boundRadius, xzRadius, halfH, pitch, tris };
 };
 
 const sample = (store: Store, s: number) => {
@@ -425,8 +434,10 @@ const measureHeroRight = (store: Store) => {
   if (!hero) return;
   const stageRect = stage.getBoundingClientRect();
   if (stageRect.width < 1) return;
+  const textCol = hero.querySelector<HTMLElement>(".relative.z-10.flex.flex-col");
+  const scope = textCol ?? hero;
   let maxRight = 0;
-  hero.querySelectorAll<HTMLElement>("h1 > div, p, a, .whitespace-nowrap").forEach((el) => {
+  scope.querySelectorAll<HTMLElement>("h1 > div, p, a, .whitespace-nowrap").forEach((el) => {
     if (el.classList.contains("sr-only")) return;
     const rect = el.getBoundingClientRect();
     if (rect.width <= 1 || rect.height <= 1) return;
@@ -436,6 +447,12 @@ const measureHeroRight = (store: Store) => {
     if (right > maxRight) maxRight = right;
   });
   store.safeLeft = maxRight;
+  if (textCol) {
+    const colRect = textCol.getBoundingClientRect();
+    if (colRect.height > 1) {
+      store.heroCenterY = (colRect.top + colRect.bottom) / 2 - stageRect.top;
+    }
+  }
 };
 
 const v3 = new THREE.Vector3();
@@ -731,8 +748,8 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
           (pose.rz + Math.sin(t * 0.3) * 2 * drift) * DEG,
         );
       } else if (isCompactView) {
-        const rightMargin = Math.max(16, Math.min(24, vw * 0.02));
-        const textGap = Math.max(24, Math.min(36, vw * 0.028));
+        const rightMargin = Math.max(12, Math.min(20, vw * 0.015));
+        const textGap = Math.max(18, Math.min(28, vw * 0.02));
         const baseTextRight = store.safeLeft > 0 ? store.safeLeft : vw * 0.59;
         const textRight =
           typeof document !== "undefined" && document.fonts && document.fonts.status !== "loaded"
@@ -740,25 +757,31 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
             : baseTextRight;
         const safeRight = vw - rightMargin;
         const safeLeft = Math.min(textRight + textGap, safeRight - 80);
-        const zoneW = safeRight - safeLeft;
         const leftWorld = (safeLeft - vw / 2) * upp;
         const rightWorld = (safeRight - vw / 2) * upp;
         const distA = Math.hypot(depth, leftWorld);
         const distB = Math.hypot(depth, rightWorld);
         const cx = (leftWorld * distB + rightWorld * distA) / (distA + distB);
-        const maxDistX = ((cx - leftWorld) * depth) / distA;
-        const maxHalfH = Math.min(vh * 0.36, zoneW * 0.5) * upp;
-        const maxDistY = (maxHalfH * depth) / Math.hypot(depth, maxHalfH);
-        const safeRadius = Math.max(0.05, Math.min(maxDistX, maxDistY) * 0.92);
+        const maxWorldR = Math.max(0.05, ((cx - leftWorld) * depth) / distA);
+        const targetScale = (0.5 * vh * upp) / Math.max(2 * rig.halfH, 1e-6);
+        const maxScaleByZone = (maxWorldR * 0.94) / Math.max(rig.xzRadius, 1e-6);
         const scrollScale = Math.min(1, 1 + Math.sin(p * Math.PI * 3) * (sc?.scale ?? 0));
-        const fitRadius = safeRadius * scrollScale;
-        scale = fitRadius / Math.max(rig.boundRadius, 1e-6);
-        const swayBound = safeRadius * 0.04;
-        const swayX = Math.max(-swayBound, Math.min(swayBound, (Math.sin(t * 0.37) * 0.03 * drift + store.px * 0.04 * lean) * safeRadius));
-        const swayY = Math.max(-swayBound, Math.min(swayBound, (Math.sin(t * 0.8) * 0.04 * drift - store.py * 0.03 * lean) * safeRadius));
+        scale = Math.min(targetScale, maxScaleByZone) * scrollScale;
+        const halfModelH = scale * rig.halfH;
+        const halfModelHPx = halfModelH / Math.max(upp, 1e-6);
+        const navClearance = 84;
+        const rawCenterY = store.heroCenterY > 0 ? store.heroCenterY : vh * spot.y;
+        const minCenterY = navClearance + halfModelHPx + 12;
+        const maxCenterY = vh - halfModelHPx - 16;
+        const targetCenterY = minCenterY <= maxCenterY ? Math.max(minCenterY, Math.min(maxCenterY, rawCenterY)) : vh * 0.5;
+        const spareWorldX = Math.max(0, maxWorldR - scale * rig.xzRadius);
+        const swayBoundX = Math.min(spareWorldX, maxWorldR * 0.04);
+        const swayBoundY = halfModelH * 0.04;
+        const swayX = Math.max(-swayBoundX, Math.min(swayBoundX, (Math.sin(t * 0.37) * 0.03 * drift + store.px * 0.04 * lean) * maxWorldR));
+        const swayY = Math.max(-swayBoundY, Math.min(swayBoundY, (Math.sin(t * 0.8) * 0.04 * drift - store.py * 0.03 * lean) * halfModelH));
         root.position.set(
           cx + swayX,
-          (0.5 - spot.y) * vh * upp + swayY,
+          (0.5 - targetCenterY / vh) * vh * upp + swayY,
           z,
         );
         root.rotation.set(
@@ -883,7 +906,7 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
   hide ??= watch ? WATCH_HIDE : NO_HIDE;
   const ready = useWebildHold();
   const store = useMemo<Store>(
-    () => ({ keys: [], parts: [], smooth: typeof window === "undefined" ? 0 : window.scrollY, focus: 0, introStart: skipIntro ? -10 : null, px: 0, py: 0, tx: 0, ty: 0, vx: 0, vy: 0, spin: 0, size: 1, wide: 1, tall: 1, max: 1, found: null, hides: [], shown: 1, stage: null, view: "", safeLeft: 0, ready }),
+    () => ({ keys: [], parts: [], smooth: typeof window === "undefined" ? 0 : window.scrollY, focus: 0, introStart: skipIntro ? -10 : null, px: 0, py: 0, tx: 0, ty: 0, vx: 0, vy: 0, spin: 0, size: 1, wide: 1, tall: 1, max: 1, found: null, hides: [], shown: 1, stage: null, view: "", safeLeft: 0, heroCenterY: 0, ready }),
     [ready, skipIntro],
   );
   const { md: fixedMd, sm: fixedSm, scroll, ...fixedLg } = fixed ?? {};
