@@ -21,6 +21,7 @@ type HorizontalScrollSectionProps = {
   compact?: boolean;
   headerClassName?: string;
   bodyClassName?: string;
+  progressClassName?: string;
   x?: MotionValue<number>;
 };
 
@@ -49,7 +50,7 @@ const DEFAULT_ITEMS: HorizontalScrollItem[] = [
   { title: "Terrace", imageSrc: px(258154) },
 ];
 
-const HorizontalScene = ({ children, header, className = "", trackClassName = "", progress = true, compact = false, headerClassName, bodyClassName, x: trackX }: HorizontalScrollSectionProps) => {
+const HorizontalScene = ({ children, header, className = "", trackClassName = "", progress = true, compact = false, headerClassName, bodyClassName, progressClassName, x: trackX }: HorizontalScrollSectionProps) => {
   const outerRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -92,9 +93,31 @@ const HorizontalScene = ({ children, header, className = "", trackClassName = ""
 
   return (
     <div ref={outerRef} style={{ height }} className={cn("relative w-full", className)}>
-      <div ref={boxRef} className={cn("sticky top-0 ml-[calc(50%-50vw)] flex h-svh w-[100vw] flex-col overflow-hidden", compact && "justify-center")}>
-        {header && <div className={cn("relative z-10 mx-auto w-full max-w-6xl px-6", compact ? "pt-[clamp(4rem,9svh,6rem)]" : "pt-8", headerClassName)}>{header}</div>}
-        <div className={cn("flex items-center", compact ? "mt-[clamp(2rem,4vw,3.5rem)]" : "min-h-0 flex-1", bodyClassName)}>
+      <div
+        ref={boxRef}
+        className={cn(
+          "sticky top-0 ml-[calc(50%-50vw)] flex h-svh w-[100vw] flex-col overflow-hidden",
+          compact && "justify-center pb-[clamp(1.25rem,3svh,2.5rem)]"
+        )}
+      >
+        {header && (
+          <div
+            className={cn(
+              "relative z-10 mx-auto w-full max-w-6xl shrink-0 px-6",
+              compact ? "pt-[clamp(3.25rem,6svh,5rem)]" : "pt-8",
+              headerClassName
+            )}
+          >
+            {header}
+          </div>
+        )}
+        <div
+          className={cn(
+            "flex min-h-0 items-center",
+            compact ? "mt-[clamp(1rem,2.5svh,2.25rem)]" : "flex-1",
+            bodyClassName
+          )}
+        >
           <motion.div ref={trackRef} style={{ x }} className={cn("flex w-max gap-4 px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] will-change-transform md:gap-6", trackClassName)}>
             {Children.map(children, (child) => (
               <div className="shrink-0">{child}</div>
@@ -102,8 +125,15 @@ const HorizontalScene = ({ children, header, className = "", trackClassName = ""
           </motion.div>
         </div>
         {progress && moves && (
-          <div className="absolute inset-x-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] bottom-8 h-px bg-foreground/20">
-            <motion.div style={{ scaleX: done }} className="h-full w-full origin-left bg-foreground" />
+          <div
+            className={cn(
+              "relative z-10 mx-auto mt-[clamp(1rem,2.5svh,2rem)] w-full shrink-0 px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]",
+              progressClassName
+            )}
+          >
+            <div className="h-px w-full bg-foreground/20">
+              <motion.div style={{ scaleX: done }} className="h-full w-full origin-left bg-foreground" />
+            </div>
           </div>
         )}
       </div>
