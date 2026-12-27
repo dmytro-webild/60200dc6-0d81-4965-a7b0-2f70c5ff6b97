@@ -1,6 +1,6 @@
-import { Fragment } from "react";
+import { Fragment, useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
@@ -43,6 +43,8 @@ export default function FinalCta({
 }: FinalCtaProps) {
   const reduce = useReducedMotion() ?? false;
   const kit = useKitMotion();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingInView = useInView(headingRef, { once: true, amount: "some" });
   const words = title ? title.split(/\s+/) : [];
   const labelSteps = tag.length;
 
@@ -61,15 +63,14 @@ export default function FinalCta({
           </motion.p>
         )}
 
-        <h2 className="chrome-heading mt-[1.75rem] text-balance text-[length:var(--text-h2)] font-extrabold [overflow-wrap:anywhere] lg:mt-[2.5rem]">
+        <h2 ref={headingRef} className="chrome-heading mt-[1.75rem] text-balance text-[length:var(--text-h2)] font-extrabold [overflow-wrap:anywhere] lg:mt-[2.5rem]">
           {words.map((word, i) => (
             <Fragment key={i}>
               <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
                 <motion.div
                   initial={reduce ? false : { y: "110%" }}
-                  whileInView={{ y: "0%" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: kit.base, ease: kit.ease, delay: labelSteps * 0.02 + i * 0.04 }}
+                  animate={headingInView || reduce ? { y: "0%" } : { y: "110%" }}
+                  transition={{ duration: 0.72, ease: kit.ease, delay: i * 0.025 }}
                   className="inline-block"
                 >
                   {word}
@@ -128,17 +129,18 @@ export default function FinalCta({
             </div>
 
             {links && links.length > 0 && (
-              <ul className="flex flex-wrap gap-x-6 gap-y-2 font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase text-muted-foreground">
+              <ul className="grid grid-cols-2 gap-x-6 gap-y-1 md:flex md:flex-wrap md:gap-y-2 font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase text-muted-foreground">
                 {links.map((link, index) => {
                   const isInternal = link.href.startsWith("/");
+                  const linkClass = "flex min-h-[44px] w-full items-center py-3 md:inline-flex md:w-auto min-[1024px]:min-h-0 min-[1024px]:py-0 hover:text-foreground transition-colors duration-200";
                   return (
                     <li key={index}>
                       {isInternal ? (
-                        <Link to={link.href} className="hover:text-foreground transition-colors duration-200">
+                        <Link to={link.href} className={linkClass}>
                           {link.text}
                         </Link>
                       ) : (
-                        <a href={link.href} className="hover:text-foreground transition-colors duration-200">
+                        <a href={link.href} className={linkClass}>
                           {link.text}
                         </a>
                       )}

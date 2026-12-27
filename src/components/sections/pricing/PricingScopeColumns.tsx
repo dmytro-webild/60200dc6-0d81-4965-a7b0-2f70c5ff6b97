@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useState, useEffect, useRef, type MouseEvent } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
@@ -33,15 +33,17 @@ type PricingScopeColumnsProps = {
 const CountUpPrice = ({ price, reduce }: { price: string; reduce: boolean }) => {
   const [displayPrice, setDisplayPrice] = useState(reduce ? price : "$0");
   const ref = useRef<HTMLParagraphElement>(null);
+  const completedRef = useRef(false);
 
   useEffect(() => {
-    if (reduce) {
+    if (reduce || completedRef.current) {
       setDisplayPrice(price);
       return;
     }
     const match = price.match(/\d[\d,]*/);
     if (!match) {
       setDisplayPrice(price);
+      completedRef.current = true;
       return;
     }
     const rawVal = match[0].replace(/,/g, "");
@@ -50,28 +52,35 @@ const CountUpPrice = ({ price, reduce }: { price: string; reduce: boolean }) => 
     const prefix = price.slice(0, matchIndex);
     const suffix = price.slice(matchIndex + match[0].length);
 
+    setDisplayPrice(`${prefix}0${suffix}`);
+
     let startTimestamp: number | null = null;
-    const duration = 1200;
-    let animId: number;
+    const duration = 900;
+    let animId = 0;
+    let started = false;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting) {
+        if (!started && entries.some((entry) => entry.isIntersecting)) {
+          started = true;
+          observer.disconnect();
           const step = (timestamp: number) => {
-            if (!startTimestamp) startTimestamp = timestamp;
+            if (startTimestamp === null) startTimestamp = timestamp;
             const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-            const easeOut = 1 - Math.pow(1 - progress, 3);
-            const current = Math.floor(easeOut * target);
-            setDisplayPrice(`${prefix}${current.toLocaleString()}${suffix}`);
-            if (progress < 1) {
-              animId = requestAnimationFrame(step);
+            if (progress >= 1) {
+              completedRef.current = true;
+              setDisplayPrice(price);
+              return;
             }
+            const easeOut = 1 - (1 - progress) * (1 - progress);
+            const current = Math.round(easeOut * target);
+            setDisplayPrice(`${prefix}${current.toLocaleString("en-US")}${suffix}`);
+            animId = requestAnimationFrame(step);
           };
           animId = requestAnimationFrame(step);
-          observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.5 }
     );
 
     if (ref.current) observer.observe(ref.current);
@@ -230,6 +239,8 @@ const PricingScopeColumns = ({
 }: PricingScopeColumnsProps) => {
   const reduce = useReducedMotion() ?? false;
   const kit = useKitMotion();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingInView = useInView(headingRef, { once: true, amount: "some" });
   const words = title ? title.split(/\s+/) : [];
   const labelSteps = tag.length;
 
@@ -253,15 +264,14 @@ const PricingScopeColumns = ({
 
         <div className="mt-[1.75rem] lg:mt-[2.5rem]">
           <div className="flex min-w-0 flex-col gap-[1.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[3rem]">
-            <h2 className="chrome-heading max-w-[12em] text-balance text-[length:var(--text-h2)] font-extrabold [overflow-wrap:anywhere]">
+            <h2 ref={headingRef} className="chrome-heading max-w-[12em] text-balance text-[length:var(--text-h2)] font-extrabold [overflow-wrap:anywhere]">
               {words.map((word, i) => (
                 <Fragment key={i}>
                   <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
                     <motion.div
                       initial={reduce ? false : { y: "110%" }}
-                      whileInView={{ y: "0%" }}
-                      viewport={{ once: true }}
-                      transition={{ duration: kit.base, ease: kit.ease, delay: labelSteps * 0.02 + i * 0.04 }}
+                      animate={headingInView || reduce ? { y: "0%" } : { y: "110%" }}
+                      transition={{ duration: 0.72, ease: kit.ease, delay: i * 0.03 }}
                       className="inline-block"
                     >
                       {word}

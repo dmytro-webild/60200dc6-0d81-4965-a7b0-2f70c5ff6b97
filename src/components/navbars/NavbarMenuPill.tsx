@@ -129,10 +129,15 @@ const NavbarMenuPill = ({
                 initial={reduce ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: EXPO_OUT, delay: 0.4 }}
-                className="mx-auto mt-auto flex w-[var(--container)] justify-between gap-[1rem] pt-[2rem] font-mono text-[length:var(--text-label)] uppercase"
+                className="mx-auto mt-auto flex w-[var(--container)] items-center justify-between gap-[1rem] pt-[2rem] font-mono text-[length:var(--text-label)] uppercase"
               >
-                <a href={contact.href} className="btn-link normal-case">
-                  {contact.text}
+                <a
+                  href={contact.href}
+                  className="group inline-flex min-h-[44px] items-center py-3 min-[1024px]:min-h-0 min-[1024px]:py-0"
+                >
+                  <span className="btn-link normal-case group-hover:bg-[length:100%_1px]">
+                    {contact.text}
+                  </span>
                 </a>
                 <p className="text-muted-foreground">{brand}</p>
               </motion.div>

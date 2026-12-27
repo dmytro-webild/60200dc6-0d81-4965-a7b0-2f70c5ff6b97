@@ -8,7 +8,7 @@ export default function DisclaimerPage() {
         <div className="mb-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex min-h-[44px] items-center gap-2 py-3 min-[1024px]:min-h-0 min-[1024px]:py-0 font-mono text-[length:var(--text-label)] uppercase text-muted-foreground hover:text-foreground transition-colors"
           >
             ← Back to Home
           </Link>

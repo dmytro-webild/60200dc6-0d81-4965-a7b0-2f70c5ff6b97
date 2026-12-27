@@ -15,17 +15,27 @@ export default function CustomChromeCursor() {
   const ringY = useSpring(cursorY, springConfig);
 
   useEffect(() => {
-    // Only run on desktop with fine pointer
     if (typeof window === "undefined") return;
-    if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 1024) {
-      return;
+
+    const fineHoverMq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const coarseMq = window.matchMedia("(pointer: coarse)");
+
+    const canUseCursor = () =>
+      fineHoverMq.matches && !coarseMq.matches && window.innerWidth >= 1024;
+
+    if (!canUseCursor()) {
+      setIsVisible(false);
     }
 
-    setIsVisible(true);
+    const handlePointerMove = (e: PointerEvent) => {
+      if (!canUseCursor() || e.pointerType !== "mouse") {
+        setIsVisible(false);
+        return;
+      }
 
-    const handleMouseMove = (e: MouseEvent) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
+      setIsVisible(true);
 
       const target = e.target as HTMLElement | null;
       if (
@@ -37,29 +47,52 @@ export default function CustomChromeCursor() {
       }
     };
 
+    const handlePointerDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") {
+        setIsVisible(false);
+        setIsHovered(false);
+      }
+    };
+
+    const handleTouchStart = () => {
+      setIsVisible(false);
+      setIsHovered(false);
+    };
+
     const handleMouseLeave = () => {
       setIsVisible(false);
     };
 
-    const handleMouseEnter = () => {
-      setIsVisible(true);
+    const handleEnvironmentChange = () => {
+      if (!canUseCursor()) {
+        setIsVisible(false);
+        setIsHovered(false);
+      }
     };
 
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointerdown", handlePointerDown, { passive: true });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("resize", handleEnvironmentChange, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
-    document.addEventListener("mouseenter", handleMouseEnter);
+    fineHoverMq.addEventListener("change", handleEnvironmentChange);
+    coarseMq.addEventListener("change", handleEnvironmentChange);
 
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("resize", handleEnvironmentChange);
       document.removeEventListener("mouseleave", handleMouseLeave);
-      document.removeEventListener("mouseenter", handleMouseEnter);
+      fineHoverMq.removeEventListener("change", handleEnvironmentChange);
+      coarseMq.removeEventListener("change", handleEnvironmentChange);
     };
   }, [cursorX, cursorY]);
 
   if (!isVisible) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[9999] hidden overflow-hidden lg:block">
+    <div className="pointer-events-none fixed inset-0 z-[9999] hidden overflow-hidden lg:[@media(hover:hover)_and_(pointer:fine)]:block">
       {/* Outer Chrome Expanding Ring */}
       <motion.div
         style={{
