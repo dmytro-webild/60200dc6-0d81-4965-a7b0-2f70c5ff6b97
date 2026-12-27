@@ -77,7 +77,7 @@ const ProcessBentoPanels = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
-              className="max-w-[18rem] shrink-0 text-balance text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.045em]"
+              className="max-w-[18rem] shrink-0 text-balance text-[length:var(--text-body-lg)] leading-[1.3] tracking-normal"
             >
               {description}
             </motion.p>
@@ -97,7 +97,7 @@ const ProcessBentoPanels = ({
               <p className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5]">{`${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}</p>
               <div className="flex flex-col gap-[0.75rem]">
                 <h3 className="text-balance text-[length:var(--text-h3)] leading-[1.02] [overflow-wrap:anywhere]">{item.title}</h3>
-                {item.description && <p className="max-w-[26rem] text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] opacity-80">{item.description}</p>}
+                {item.description && <p className="max-w-[26rem] text-[length:var(--text-body)] leading-[1.5] tracking-normal opacity-80">{item.description}</p>}
               </div>
             </motion.li>
           ))}

@@ -86,7 +86,7 @@ const FaqHairlineIndex = ({
                   className="grid w-full grid-cols-[2rem_1fr_auto] sm:grid-cols-[2.5rem_1fr_auto] lg:grid-cols-[3.5rem_1fr_auto] items-start gap-x-4 py-6 lg:py-7 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/40 cursor-pointer"
                 >
                   <p className="pt-0.5 font-mono text-[length:var(--text-label)] leading-snug text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
-                  <h3 className="min-w-0 text-balance text-[length:var(--text-h3)] leading-snug tracking-[-0.03em] [overflow-wrap:anywhere] pr-2">{item.title}</h3>
+                  <h3 className="min-w-0 text-balance text-[clamp(1.0625rem,5.5vw,1.25rem)] sm:text-[length:var(--text-h3)] leading-snug tracking-[-0.03em] [overflow-wrap:break-word] pr-2">{item.title}</h3>
                   <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-1 size-4 sm:size-5 shrink-0 self-start text-foreground/80" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <path d="M1 8h14" />
                     <path d="M8 1v14" className={cn("origin-center transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]", isOpen && "scale-y-0")} />
