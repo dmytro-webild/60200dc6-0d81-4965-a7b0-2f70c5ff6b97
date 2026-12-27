@@ -28,37 +28,6 @@ export default function HomePage() {
         data-section="hero"
         className="relative z-[45] overflow-hidden"
       >
-        {/* 3D Chrome uD Logo Model - Hero Focal Point (Absolute & Scrolls with Hero) */}
-        <ModelStage
-          src="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/models/179061d8-ca04-4e3e-a796-4d7c98847442.glb"
-          fixed={{
-            x: 0.72,
-            y: 0.5,
-            scale: 0.65,
-            md: {
-              x: 0.78,
-              y: 0.48,
-              scale: 0.36,
-            },
-            sm: {
-              x: 0.5,
-              y: 0.42,
-              scale: 0.4,
-            },
-            scroll: {
-              rotate: 360,
-              tilt: 12,
-              scale: -0.15,
-              x: 0,
-            },
-          }}
-          autoRotate={3.5}
-          dpr={{
-            lg: 1.5,
-            sm: 1.25,
-          }}
-        />
-
         <HeroShapeSplit
           tag="JOIN THE UNDEFEATED COMMUNITY TODAY"
           title="STAY UNDEFEATED"
@@ -74,6 +43,37 @@ export default function HomePage() {
           scrollLabel="SCROLL TO DISCOVER"
           align="left"
           introDelay={0}
+        />
+
+        {/* 3D Chrome uD Logo Model - Flow block below buttons (<1024px), Hero overlay (>=1024px) */}
+        <ModelStage
+          src="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/models/179061d8-ca04-4e3e-a796-4d7c98847442.glb"
+          fixed={{
+            x: 0.72,
+            y: 0.5,
+            scale: 0.65,
+            md: {
+              x: 0.5,
+              y: 0.5,
+              scale: 0.8,
+            },
+            sm: {
+              x: 0.5,
+              y: 0.5,
+              scale: 0.8,
+            },
+            scroll: {
+              rotate: 360,
+              tilt: 12,
+              scale: -0.15,
+              x: 0,
+            },
+          }}
+          autoRotate={3.5}
+          dpr={{
+            lg: 1.5,
+            sm: 1.25,
+          }}
         />
       </div>
 
