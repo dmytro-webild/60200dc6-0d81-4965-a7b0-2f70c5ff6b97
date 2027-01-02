@@ -163,7 +163,7 @@ const ContactUnderlineForm = ({
               </p>
             </div>
             <a
-              href="https://discord.gg/GgCJfsP4A"
+              href="https://discord.gg/3gCYhcDY6D"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary w-full justify-between inline-flex items-center"

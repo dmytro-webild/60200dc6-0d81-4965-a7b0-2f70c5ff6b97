@@ -27,7 +27,7 @@ export default function FinalCta({
   tag = "07 / JOIN UNDEFEATED",
   title = "STAY UNDEFEATED",
   description = "Join the community and start building your UGC income today.",
-  button = { text: "JOIN THE DISCORD, FREE", href: "https://discord.gg/GgCJfsP4A" },
+  button = { text: "JOIN THE DISCORD, FREE", href: "https://discord.gg/3gCYhcDY6D" },
   brand = "UNDEFEATED",
   logoSrc = "https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/uploaded-1798132429561-9zvugpr4.png",
   links = [

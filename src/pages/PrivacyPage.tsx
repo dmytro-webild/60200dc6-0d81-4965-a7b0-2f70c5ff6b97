@@ -264,7 +264,7 @@ export default function PrivacyPage() {
         tag="UNDEFEATED / LEGAL"
         title="JOIN THE UNDEFEATED COMMUNITY TODAY"
         description="Connect with members building real income streams online."
-        button={{ text: "JOIN THE DISCORD, FREE", href: "https://discord.gg/GgCJfsP4A" }}
+        button={{ text: "JOIN THE DISCORD, FREE", href: "https://discord.gg/3gCYhcDY6D" }}
       />
     </div>
   );
