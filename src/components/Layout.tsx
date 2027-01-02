@@ -31,7 +31,7 @@ export default function Layout() {
           ]}
           contact={{
             text: "Join Discord",
-            href: "https://discord.gg/GgCJfsP4A"
+            href: "https://discord.gg/3gCYhcDY6D"
           }}
           logoSrc="https://storage.googleapis.com/webild/users/user_3NUfg7rfaxlaC6J7tu8WQlrOSe0/uploaded-1798132429561-9zvugpr4.png"
         />

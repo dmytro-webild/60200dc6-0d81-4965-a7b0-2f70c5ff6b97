@@ -34,7 +34,7 @@ export default function HomePage() {
           description="A community for people making money online, every way it can be made. Learn from members already doing it, and build the mindset to stay in the game."
           primaryButton={{
             text: "JOIN THE DISCORD, FREE",
-            href: "https://discord.gg/GgCJfsP4A",
+            href: "https://discord.gg/3gCYhcDY6D",
           }}
           secondaryButton={{
             text: "EXPLORE UGC UNIVERSITY",
@@ -307,7 +307,7 @@ export default function HomePage() {
           description="JOIN THE UNDEFEATED COMMUNITY TODAY"
           button={{
             text: "JOIN THE DISCORD, FREE",
-            href: "https://discord.gg/GgCJfsP4A",
+            href: "https://discord.gg/3gCYhcDY6D",
           }}
         />
       </div>
